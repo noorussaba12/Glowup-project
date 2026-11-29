@@ -3175,6 +3175,7 @@
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext('2d');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
 
       // Mirror horizontally if front user camera
       if (cameraFacingMode === 'user') {
@@ -3182,6 +3183,7 @@
         ctx.scale(-1, 1);
       }
       ctx.drawImage(video, 0, 0, w, h);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
 
       activeCapturedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
 
@@ -3255,10 +3257,15 @@
       try {
         const canvas = document.getElementById('scanner-canvas');
         if (canvas && canvas.width > 0 && canvas.height > 0) {
-          const ctx = canvas.getContext('2d');
-          const sampleW = Math.min(canvas.width, 240);
-          const sampleH = Math.min(canvas.height, 240);
-          const imgData = ctx.getImageData(0, 0, sampleW, sampleH);
+          // Scale full photo onto a 240x240 sampling canvas so we inspect the entire face, not just top-left corner
+          const sampleW = 240;
+          const sampleH = 240;
+          const sampleCanvas = document.createElement('canvas');
+          sampleCanvas.width = sampleW;
+          sampleCanvas.height = sampleH;
+          const sCtx = sampleCanvas.getContext('2d');
+          sCtx.drawImage(canvas, 0, 0, sampleW, sampleH);
+          const imgData = sCtx.getImageData(0, 0, sampleW, sampleH);
           const d = imgData.data;
 
           let totalR = 0, totalG = 0, totalB = 0;
@@ -3274,7 +3281,7 @@
             const pxIndex = i / 4;
             const x = pxIndex % sampleW;
             const y = Math.floor(pxIndex / sampleW);
-            const luma = 0.299 * r + 0.587 * g + 0.114 * avgB;
+            const luma = 0.299 * r + 0.587 * g + 0.114 * b;
 
             // Check central facial oval for human skin tone (YCbCr model across all Fitzpatrick types)
             if (x >= sampleW * 0.22 && x <= sampleW * 0.78 && y >= sampleH * 0.18 && y <= sampleH * 0.82) {
@@ -3300,7 +3307,7 @@
           const avgR = totalR / count;
           const avgG = totalG / count;
           const avgB = totalB / count;
-          const avgLuma = 0.299 * avgR + 0.587 * avgG + 0.114 * b;
+          const avgLuma = 0.299 * avgR + 0.587 * avgG + 0.114 * avgB;
           const skinPixelRatio = centerTotalCount > 0 ? (centerSkinCount / centerTotalCount) : 0.5;
 
           const rRatio = avgR / (Math.max(10, (avgG + avgB) / 2));
@@ -3334,6 +3341,21 @@
         if (msg) msg.innerText = 'Evaluating periorbital microcirculation & hydration...';
         if (stepCounter) stepCounter.innerText = 'Step 3 of 4 • Hydration & Redness';
       }, 1800);
+
+      // Ensure image blob is always available even if canvas.toBlob hasn't resolved yet
+      if (!activeCapturedBlob && activeCapturedDataUrl && activeCapturedDataUrl.startsWith('data:')) {
+        try {
+          const parts = activeCapturedDataUrl.split(',');
+          const mime = parts[0].match(/:(.*?);/)[1] || 'image/jpeg';
+          const bstr = atob(parts[1]);
+          let n = bstr.length;
+          const u8arr = new Uint8Array(n);
+          while (n--) u8arr[n] = bstr.charCodeAt(n);
+          activeCapturedBlob = new Blob([u8arr], { type: mime });
+        } catch (blobErr) {
+          console.warn('Fallback blob conversion error:', blobErr);
+        }
+      }
 
       // Perform real backend analysis request
       let analysisResult = null;
@@ -3403,7 +3425,7 @@
         if (bar) bar.style.width = '100%';
         if (msg) msg.innerText = 'Compiling verified dermatological report...';
         if (stepCounter) stepCounter.innerText = 'Step 4 of 4 • Report Ready';
-      }, 2600);
+      }, 150);
 
       setTimeout(() => {
         if (analysisResult && analysisResult.image_quality && analysisResult.image_quality.usable === false) {
@@ -3424,7 +3446,7 @@
         latestScanResult = analysisResult;
         renderSkinResults(analysisResult, activeCapturedDataUrl);
         showScreen('results');
-      }, 3300);
+      }, 450);
     }
 
     function renderSkinResults(result, photoUrl) {
