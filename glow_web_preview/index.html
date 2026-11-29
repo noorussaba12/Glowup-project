@@ -2103,170 +2103,74 @@
 
       <!-- 2. Nutriflow Home (Small Dashboard) -->
       <div id="screen-nutriflow-home" class="screen">
-        <div class="screen-header">
-          <div>
-            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); font-weight: 700;" id="nf-home-date">Thursday, 26 Nov</div>
-            <h2 style="margin: 0; font-size: 20px;">Nutriflow 🥗</h2>
+        <div class="screen-header" style="margin-bottom: 12px;">
+          <button class="back-btn" onclick="showScreen('routine-budget')"><i class="fa-solid fa-chevron-left"></i></button>
+          <h2>NutriFlow Diet Plan</h2>
+          <div style="font-size: 10.5px; color: var(--accent); font-weight: 700; background: var(--surface-sec); padding: 3px 9px; border-radius: 8px;">Nutrient Guide</div>
+        </div>
+
+        <!-- How NutriFlow Works Card -->
+        <div class="glow-card" style="background: rgba(197, 139, 125, 0.08); border-left: 3.5px solid var(--accent); padding: 12px 14px; margin-bottom: 14px;">
+          <div style="font-size: 11.5px; font-weight: 700; color: var(--primary-dark); margin-bottom: 3px;">
+            <i class="fa-solid fa-apple-whole" style="color: var(--accent); margin-right: 4px;"></i> Skin-Healing Nutrient Plan (No Strict Recipes)
           </div>
-          <div style="display: flex; gap: 8px;">
-            <button class="back-btn" onclick="showScreen('nutriflow-setup')" title="Reopen Nutriflow Setup"><i class="fa-solid fa-sliders"></i></button>
+          <div style="font-size: 11px; color: var(--text-sec); line-height: 1.45;">
+            Instead of forcing strict recipes, here is what <strong>nutrients (protein, complex carbs, healthy fats, vitamins)</strong> to take at each time of day to naturally heal your scanned skin issues from within.
           </div>
         </div>
 
-        <!-- Clinical Safety Disclaimer Banner -->
-        <div style="background: var(--surface-sec); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 8px; font-size: 11px; color: var(--text-sec); margin-bottom: 14px; line-height: 1.35;">
-          <strong>Clinical Note:</strong> Nutriflow provides general dermatological nutrition guidance. It does not replace care from a doctor or registered dietitian.
-        </div>
-
-        <!-- Calories Circular Ring & Macro Split -->
-        <div class="glow-card" style="text-align: center; padding: 20px 16px 16px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <div style="font-size: 13px; font-weight: 700; color: var(--primary-dark);">Today's Nutrition</div>
-            <button class="nf-badge nf-badge-gold" style="border: none; cursor: pointer;" onclick="toggleHideCalories()" id="nf-cal-toggle-btn">
-              <i class="fa-regular fa-eye-slash"></i> Hide Calories
-            </button>
-          </div>
-
-          <div id="nf-cal-ring-area">
-            <div class="nf-ring-container">
-              <svg class="nf-ring-svg" width="140" height="140">
-                <circle class="nf-ring-bg" cx="70" cy="70" r="58"></circle>
-                <circle class="nf-ring-fill" id="nf-ring-circle" cx="70" cy="70" r="58" stroke-dasharray="364.4" stroke-dashoffset="109.3"></circle>
-              </svg>
-              <div class="nf-ring-center">
-                <div style="font-size: 22px; font-weight: 800; color: var(--primary-dark);" id="nf-calories-eaten">1,180</div>
-                <div style="font-size: 11px; color: var(--text-sec);">/ <span id="nf-calories-target">1,650</span> kcal</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quality-first banner shown when calories hidden -->
-          <div id="nf-quality-mode-banner" style="display: none; padding: 18px 10px; background: var(--surface-sec); border-radius: 14px; margin-bottom: 8px;">
-            <div style="font-size: 14px; font-weight: 700; color: var(--success);"><i class="fa-solid fa-leaf"></i> Quality-First Mode</div>
-            <div style="font-size: 11.5px; color: var(--text-sec); margin-top: 4px;">Tracking food density, fiber, and whole foods rather than caloric restriction.</div>
-          </div>
-
-          <!-- Macro Bar Split -->
-          <div class="nf-macro-row">
-            <div class="nf-macro-card">
-              <div style="display: flex; justify-content: space-between; color: var(--text-sec);">
-                <span>Protein</span>
-                <strong id="nf-protein-txt">58 / 85g</strong>
-              </div>
-              <div class="nf-macro-bar-track">
-                <div class="nf-macro-bar-fill" id="nf-protein-bar" style="width: 68%;"></div>
-              </div>
-            </div>
-            <div class="nf-macro-card">
-              <div style="display: flex; justify-content: space-between; color: var(--text-sec);">
-                <span>Carbs</span>
-                <strong id="nf-carbs-txt">142 / 210g</strong>
-              </div>
-              <div class="nf-macro-bar-track">
-                <div class="nf-macro-bar-fill" id="nf-carbs-bar" style="width: 67%; background: #C58B2D;"></div>
-              </div>
-            </div>
-            <div class="nf-macro-card">
-              <div style="display: flex; justify-content: space-between; color: var(--text-sec);">
-                <span>Fiber</span>
-                <strong id="nf-fiber-txt">22 / 30g</strong>
-              </div>
-              <div class="nf-macro-bar-track">
-                <div class="nf-macro-bar-fill" id="nf-fiber-bar" style="width: 73%; background: #4E8752;"></div>
-              </div>
-            </div>
+        <!-- Scan-Linked Diet Summary -->
+        <div class="glow-card" style="padding: 12px 14px; margin-bottom: 14px; background: var(--surface-sec); border: 1px solid var(--border);">
+          <div style="font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px;">Diet Plan Tailored To Your Face Scan</div>
+          <div id="nf-diet-summary-text" style="font-size: 12px; font-weight: 600; color: var(--primary-dark); margin-top: 3px; line-height: 1.4;">
+            Focusing on Hydration, Collagen Protein & Anti-Inflammatory Omega-3
           </div>
         </div>
 
-        <!-- Water Tracker Widget -->
-        <div class="glow-card" style="padding: 16px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <div style="font-size: 13px; font-weight: 700;"><i class="fa-solid fa-droplet" style="color: #5B8296;"></i> Hydration Tracker</div>
-            <span style="font-size: 12px; font-weight: 700; color: #5B8296;"><span id="nf-water-ml">1,750</span> / 2,500 ml</span>
-          </div>
-          
-          <div class="nf-water-box">
-            <button class="nf-water-btn sub" onclick="adjustWater(-250)" title="Minus 1 Glass"><i class="fa-solid fa-minus"></i></button>
-            <div style="text-align: center;">
-              <div style="font-size: 18px; font-weight: 800; color: #2C5263;" id="nf-water-glasses">7 Glasses</div>
-              <div style="font-size: 11px; color: var(--text-sec);">250 ml per glass</div>
-            </div>
-            <button class="nf-water-btn" onclick="adjustWater(250)" title="Plus 1 Glass"><i class="fa-solid fa-plus"></i></button>
-          </div>
-        </div>
-
-        <!-- Next Meal Card -->
-        <div class="glow-card" style="padding: 16px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span class="nf-badge nf-badge-pink" id="nf-next-meal-slot">Next Meal • 1:30 PM (Lunch)</span>
-            <span style="font-size: 12px; font-weight: 700; color: var(--accent);" id="nf-next-meal-cost">₨ 75 PKR</span>
-          </div>
-
-          <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
-            <img id="nf-next-meal-img" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" class="nf-meal-thumb" alt="Meal">
-            <div style="flex: 1;">
-              <h4 style="font-size: 14px; margin: 0 0 4px; font-weight: 700;" id="nf-next-meal-name">High-Fiber Mint Lemon Chana Chaat</h4>
-              <div style="font-size: 11.5px; color: var(--text-sec);" id="nf-next-meal-stats">15 min prep • 318 kcal • High Fiber</div>
-            </div>
-          </div>
-
-          <button class="pill-btn secondary" style="height: 40px; font-size: 12.5px;" onclick="viewMealDetails('chana_chaat_salad')">
-            <i class="fa-regular fa-eye"></i> View Recipe & Skin Benefits
+        <!-- Time of Day Filter Pills -->
+        <div class="nf-diet-time-pills" style="display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-bottom: 16px; padding-bottom: 4px;">
+          <button class="tab-pill active" style="white-space: nowrap; font-size: 11px; padding: 6px 13px;" onclick="filterNutriflowDiet('all', this)">
+            ✨ Full Day Plan
+          </button>
+          <button class="tab-pill" style="white-space: nowrap; font-size: 11px; padding: 6px 13px;" onclick="filterNutriflowDiet('morning', this)">
+            🌅 Morning
+          </button>
+          <button class="tab-pill" style="white-space: nowrap; font-size: 11px; padding: 6px 13px;" onclick="filterNutriflowDiet('afternoon', this)">
+            ☀️ Afternoon
+          </button>
+          <button class="tab-pill" style="white-space: nowrap; font-size: 11px; padding: 6px 13px;" onclick="filterNutriflowDiet('evening', this)">
+            🌆 Evening
+          </button>
+          <button class="tab-pill" style="white-space: nowrap; font-size: 11px; padding: 6px 13px;" onclick="filterNutriflowDiet('night', this)">
+            🌙 Night
+          </button>
+          <button class="tab-pill" style="white-space: nowrap; font-size: 11px; padding: 6px 13px;" onclick="filterNutriflowDiet('limit', this)">
+            🚫 Limit
           </button>
         </div>
 
-        <!-- Budget & Streak 2-Col Card -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
-          <div class="glow-card" style="padding: 14px; margin-bottom: 0;">
-            <div style="font-size: 11px; color: var(--text-sec); font-weight: 600;">Daily Budget (PKR)</div>
-            <div style="font-size: 16px; font-weight: 800; color: var(--primary-dark); margin: 4px 0;" id="nf-budget-spent-txt">₨ 380</div>
-            <div style="font-size: 10.5px; color: var(--success);"><span id="nf-budget-rem-txt">₨ 420</span> remaining</div>
-          </div>
-          <div class="glow-card" style="padding: 14px; margin-bottom: 0;">
-            <div style="font-size: 11px; color: var(--text-sec); font-weight: 600;">Adherence Streak</div>
-            <div style="font-size: 16px; font-weight: 800; color: #C58B2D; margin: 4px 0;">🔥 4 Days</div>
-            <div style="font-size: 10.5px; color: var(--text-sec);">Best: 12 days</div>
+        <!-- Dynamic Nutrient Intake Cards Container -->
+        <div id="nf-diet-plan-container" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+          <!-- Dynamically populated via renderNutriflowDietPlan() -->
+        </div>
+
+        <!-- Simple Daily Water Reminder Card -->
+        <div class="glow-card" style="padding: 14px 16px; margin-bottom: 16px; background: #F0F6F9; border: 1px solid #D5E4EC;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-size: 12px; font-weight: 800; color: #2C5263;"><i class="fa-solid fa-droplet" style="color: #5B8296;"></i> Daily Water Target</div>
+              <div style="font-size: 11px; color: var(--text-sec); margin-top: 2px;">Aim for <strong>2.5 – 3.0 Liters</strong> (10–12 glasses) daily to plump dehydrated skin & clear under-eye dullness.</div>
+            </div>
           </div>
         </div>
 
-        <!-- Shortcuts Grid -->
-        <div style="font-size: 12px; font-weight: 700; color: var(--text-sec); text-transform: uppercase; margin-bottom: 8px;">Explore Nutriflow</div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
-          <div class="glow-card" style="padding: 14px; cursor: pointer; text-align: center; margin-bottom: 0;" onclick="showScreen('nutriflow-plan')">
-            <div class="icon-badge" style="width: 38px; height: 38px; margin: 0 auto 8px; font-size: 16px; background: var(--accent-soft); color: var(--accent);">
-              <i class="fa-solid fa-utensils"></i>
-            </div>
-            <div style="font-weight: 700; font-size: 13px;">7-Day Plan</div>
-            <div style="font-size: 10.5px; color: var(--text-sec);">Meals & recipes</div>
-          </div>
-
-          <div class="glow-card" style="padding: 14px; cursor: pointer; text-align: center; margin-bottom: 0;" onclick="showScreen('nutriflow-tracker')">
-            <div class="icon-badge" style="width: 38px; height: 38px; margin: 0 auto 8px; font-size: 16px; background: #EAF5EB; color: #4E8752;">
-              <i class="fa-solid fa-clipboard-check"></i>
-            </div>
-            <div style="font-weight: 700; font-size: 13px;">Daily Tracker</div>
-            <div style="font-size: 10.5px; color: var(--text-sec);">Log meals & water</div>
-          </div>
-
-          <div class="glow-card" style="padding: 14px; cursor: pointer; text-align: center; margin-bottom: 0;" onclick="showScreen('nutriflow-schedule')">
-            <div class="icon-badge" style="width: 38px; height: 38px; margin: 0 auto 8px; font-size: 16px; background: #FDF4E7; color: #B57A22;">
-              <i class="fa-regular fa-clock"></i>
-            </div>
-            <div style="font-weight: 700; font-size: 13px;">Schedule</div>
-            <div style="font-size: 10.5px; color: var(--text-sec);">Timings & alarms</div>
-          </div>
-
-          <div class="glow-card" style="padding: 14px; cursor: pointer; text-align: center; margin-bottom: 0;" onclick="showScreen('nutriflow-dashboard')">
-            <div class="icon-badge" style="width: 38px; height: 38px; margin: 0 auto 8px; font-size: 16px; background: #EBF3F7; color: #5B8296;">
-              <i class="fa-solid fa-chart-pie"></i>
-            </div>
-            <div style="font-weight: 700; font-size: 13px;">Dashboard</div>
-            <div style="font-size: 10.5px; color: var(--text-sec);">Skin link & PDF</div>
-          </div>
-        </div>
-
-        <div style="text-align: center; margin: 10px 0 20px;">
-          <a href="#" style="font-size: 11px; color: var(--text-sec); text-decoration: underline;" onclick="alert('Nutriflow Clinical Nutrition Policy: We only use verified whole food data from USDA FoodData Central and verified Pakistani staples. All skin nutrients reflect modest, well-documented literature on barrier integrity and hydration.'); return false;">Nutriflow Clinical & Transparency Policy</a>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
+          <button class="pill-btn" onclick="showScreen('routine-budget')">
+            <i class="fa-solid fa-sparkles"></i> View My Skincare Routine
+          </button>
+          <button class="pill-btn secondary" onclick="showScreen('report')">
+            <i class="fa-solid fa-file-medical"></i> Back to Clinical Skin Report
+          </button>
         </div>
       </div>
 
@@ -2930,16 +2834,11 @@
 
       // 10. When opening Nutriflow tabs and views
       if (name === 'nutriflow') {
-        if (!nutriflowState.setupCompleted) {
-          showScreen('nutriflow-setup');
-          return;
-        } else {
-          showScreen('nutriflow-home');
-          return;
-        }
+        showScreen('nutriflow-home');
+        return;
       }
       if (name === 'nutriflow-home') {
-        renderNutriflowHome();
+        renderNutriflowDietPlan();
       }
       if (name === 'nutriflow-plan') {
         renderMealPlanCards();
@@ -6680,6 +6579,148 @@
     }
 
     // Nutriflow Home Rendering
+    let activeNfDietFilter = 'all';
+
+    function filterNutriflowDiet(filter, btnEl) {
+      activeNfDietFilter = filter;
+      document.querySelectorAll('.nf-diet-time-pills .tab-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderNutriflowDietPlan();
+    }
+
+    function renderNutriflowDietPlan() {
+      const container = document.getElementById('nf-diet-plan-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const res = latestScanResult || {};
+      const parts = res.facial_parts || {};
+      const concerns = res.concerns || [];
+      const skinType = (res.skin_type_estimate || 'combination').toLowerCase();
+
+      const underEyeScore = parts.under_eyes ? parts.under_eyes.score : 68;
+      const tzoneScore = parts.nose_tzone ? parts.nose_tzone.score : 72;
+      const cheekScore = parts.cheeks ? parts.cheeks.score : 74;
+      const reactivityScore = (res.reactivity_index && typeof res.reactivity_index.score === 'number') ? res.reactivity_index.score : 45;
+
+      const hasPoresOrAcne = tzoneScore < 78 || skinType === 'oily' || skinType === 'combination' || concerns.some(c => ['pores', 'acne', 'blackheads', 'oiliness'].includes(c.id));
+      const hasDarkCircles = underEyeScore < 78 || concerns.some(c => ['dark_circles', 'puffy_eyes'].includes(c.id));
+      const hasRedness = reactivityScore > 45 || cheekScore < 78 || concerns.some(c => c.id === 'redness');
+
+      const summaryEl = document.getElementById('nf-diet-summary-text');
+      if (summaryEl) {
+        const focusList = [];
+        focusList.push('Collagen Protein & Hydration');
+        if (hasPoresOrAcne) focusList.push('Low-Glycemic Complex Carbs & Zinc');
+        if (hasRedness) focusList.push('Anti-Inflammatory Omega-3');
+        if (hasDarkCircles) focusList.push('Iron & Vitamin C');
+        summaryEl.innerText = `${skinType.toUpperCase()} SKIN • Priority Intake: ${focusList.join(' • ')}`;
+      }
+
+      const slots = [
+        {
+          id: 'morning',
+          badge: '🌅 MORNING (BREAKFAST)',
+          badgeColor: '#B57A22',
+          badgeBg: '#FDF4E7',
+          nutrients: ['Lean Protein', 'Vitamin C', 'Hydrating Fluids'],
+          suggestion: 'Start your morning with a good source of Protein (e.g., eggs, yogurt, nuts, or lentils) paired with a Vitamin C fruit and 1–2 glasses of water.',
+          skinBenefit: hasDarkCircles
+            ? 'Builds morning collagen and boosts Vitamin C + Iron absorption to brighten Under-Eye Dark Circles and prevent dullness.'
+            : 'Provides amino acids to strengthen your skin barrier and keep your complexion firm and hydrated.'
+        },
+        {
+          id: 'afternoon',
+          badge: '☀️ AFTERNOON (LUNCH)',
+          badgeColor: '#2E6B5A',
+          badgeBg: 'rgba(78,141,124,0.12)',
+          nutrients: ['Complex Carbohydrates', 'Dietary Fiber', 'Zinc & Folate'],
+          suggestion: 'Have balanced Complex Carbohydrates (whole wheat roti, brown rice, oats, or beans) with plenty of green/colorful vegetables and a portion of protein.',
+          skinBenefit: hasPoresOrAcne
+            ? 'Slow-release complex carbs + Zinc keep blood sugar steady, preventing insulin spikes that trigger excess T-Zone oil and enlarged pores.'
+            : 'Supports healthy gut digestion and delivers minerals needed for smooth, clear skin.'
+        },
+        {
+          id: 'evening',
+          badge: '🌆 EVENING (SNACK)',
+          badgeColor: '#5B8296',
+          badgeBg: '#EBF3F7',
+          nutrients: ['Healthy Fats (Omega-3)', 'Electrolytes', 'Antioxidants'],
+          suggestion: 'Take a light intake of Healthy Fats (walnuts, almonds, flax/chia seeds, or avocado) along with hydrating fluids or green tea.',
+          skinBenefit: hasRedness
+            ? 'Omega-3 fatty acids naturally calm mid-facial cheek redness and reduce skin sensitivity from the inside out.'
+            : 'Replenishes essential skin lipids to stop transepidermal moisture loss (TEWL) on cheeks and forehead.'
+        },
+        {
+          id: 'night',
+          badge: '🌙 NIGHT (DINNER)',
+          badgeColor: '#3F3735',
+          badgeBg: 'rgba(63,55,53,0.1)',
+          nutrients: ['Light Protein', 'Vitamin A / Beta-Carotene', 'Magnesium'],
+          suggestion: 'Keep dinner light and easy to digest: focus on Light Protein + cooked vegetables or leafy greens, avoiding heavy fried or sugary foods before sleep.',
+          skinBenefit: 'Fuels overnight cellular repair and collagen renewal while you sleep without causing morning puffiness or breakouts.'
+        }
+      ];
+
+      const limitItems = [
+        { item: 'Refined Sugar & Sweet Drinks', why: 'Causes collagen stiffness and triggers excess oil & pore congestion.' },
+        { item: 'Deep-Fried & Heavy Oily Foods', why: 'Increases inflammatory sebum production along the nose and T-zone.' },
+        { item: 'Excessive Salt Late at Night', why: 'Causes water retention and morning under-eye puffiness.' },
+        { item: 'Excess Caffeine After 5 PM', why: 'Disrupts deep sleep needed for overnight skin barrier recovery.' }
+      ];
+
+      const filter = activeNfDietFilter || 'all';
+
+      slots.forEach(slot => {
+        if (filter !== 'all' && filter !== slot.id) return;
+
+        const card = document.createElement('div');
+        card.className = 'glow-card';
+        card.style.cssText = 'padding: 14px 15px; margin: 0; border: 1px solid var(--border); background: var(--surface);';
+
+        card.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 10px; font-weight: 800; color: ${slot.badgeColor}; background: ${slot.badgeBg}; padding: 3px 9px; border-radius: 6px; letter-spacing: 0.3px;">
+              ${slot.badge}
+            </span>
+          </div>
+
+          <div style="font-size: 11px; font-weight: 700; color: var(--text-sec); margin-bottom: 5px;">Recommended Nutrient Intake:</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
+            ${slot.nutrients.map(n => `<span style="background: var(--surface-sec); border: 1px solid var(--border); color: var(--primary-dark); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px;">✓ ${n}</span>`).join('')}
+          </div>
+
+          <div style="font-size: 12px; color: var(--text-pri); line-height: 1.45; margin-bottom: 10px;">
+            <strong style="color: var(--accent);">Meal Suggestion:</strong> ${slot.suggestion}
+          </div>
+
+          <div style="background: rgba(78, 141, 124, 0.08); border-left: 3px solid #4E8D7C; border-radius: 0 8px 8px 0; padding: 8px 10px; font-size: 11px; color: var(--text-pri); line-height: 1.4;">
+            <strong style="color: #2E6B5A;"><i class="fa-solid fa-heart-pulse"></i> How it helps your skin:</strong> ${slot.skinBenefit}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (filter === 'all' || filter === 'limit') {
+        const limCard = document.createElement('div');
+        limCard.className = 'glow-card';
+        limCard.style.cssText = 'padding: 14px 16px; margin: 0; border: 1.5px solid rgba(181,77,61,0.3); background: rgba(181,77,61,0.04);';
+        limCard.innerHTML = `
+          <div style="font-size: 11.5px; font-weight: 800; color: #B54D3D; margin-bottom: 8px; text-transform: uppercase;">
+            <i class="fa-solid fa-triangle-exclamation"></i> Foods & Habits to Limit
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            ${limitItems.map(l => `
+              <div style="font-size: 11px; line-height: 1.4; color: var(--text-pri);">
+                <strong style="color: #8F4C3B;">• ${l.item}:</strong> ${l.why}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(limCard);
+      }
+    }
+
     function renderNutriflowHome() {
       // Update Date
       const today = new Date();
