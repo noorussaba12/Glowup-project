@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowUp — AI-Powered Skincare &amp; Nutrition Assistant | Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #e11d74;
+      --pink-soft: #fdf2f8;
+      --rose: #fb7185;
+      --lavender: #8b5cf6;
+      --lavender-soft: #f5f3ff;
+      --blue: #2563eb;
+      --ice-blue: #eff6ff;
+      --navy: #0f172a;
+      --porcelain: #fffbfd;
+      --text-dark: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --glass-shadow: 0 18px 40px -10px rgba(225, 29, 116, 0.12), 0 6px 18px -4px rgba(37, 99, 235, 0.08);
+      --font-head: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--font-body); color: var(--text-body); background: var(--porcelain); }
+
+    body {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(244, 114, 182, 0.16) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(37, 99, 235, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.12) 0px, transparent 55%);
+    }
+
+    .blob {
+      position: fixed; border-radius: 50%; filter: blur(85px); pointer-events: none; z-index: 0;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 480px; height: 480px; background: rgba(244, 114, 182, 0.22); top: -140px; right: -80px; }
+    .blob-2 { width: 520px; height: 520px; background: rgba(96, 165, 250, 0.18); bottom: -180px; left: -100px; animation-delay: -6s; }
+    .blob-3 { width: 360px; height: 360px; background: rgba(167, 139, 250, 0.16); top: 40%; left: 45%; animation-delay: -11s; }
+    @keyframes floatBlob {
+      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      100% { transform: translate3d(30px, 35px, 0) scale(1.08) rotate(12deg); }
+    }
+
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; height: 58px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 1000;
+      background: rgba(255, 251, 253, 0.85); backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(225, 29, 116, 0.10);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #e11d74 0%, #8b5cf6 55%, #2563eb 100%);
+      color: #fff; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(225, 29, 116, 0.30);
+    }
+    .brand-name { font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text-dark); letter-spacing: -0.4px; }
+    .brand-sub { font-size: 10.5px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--pink); padding-left: 10px; border-left: 1.5px solid rgba(225, 29, 116, 0.25); }
+
+    .nav-center { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.88); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(225,29,116,0.14); }
+    .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; cursor: pointer; transition: all 0.3s ease; }
+    .nav-dot.active { width: 22px; border-radius: 10px; background: linear-gradient(90deg, var(--pink), var(--lavender)); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .slide-counter { font-size: 12px; font-weight: 700; color: var(--text-dark); background: #fff; padding: 6px 12px; border-radius: 10px; border: 1px solid rgba(15,23,42,0.08); }
+    .nav-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(225,29,116,0.2);
+      background: #fff; color: var(--text-dark); font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+    }
+    .nav-btn:hover { background: var(--pink); color: #fff; transform: translateY(-1px); }
+
+    .deck-viewport { width: 100vw; height: 100vh; perspective: 1600px; overflow: hidden; position: relative; z-index: 1; }
+    .deck-track {
+      display: flex; width: max-content; height: 100vh;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .slide {
+      flex: 0 0 100vw; width: 100vw; height: 100vh;
+      padding: 76px 4vw 34px;
+      overflow-y: auto; overflow-x: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transform-style: preserve-3d;
+      opacity: 0.35; transform: scale(0.94) rotateY(4deg);
+      transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active { opacity: 1; transform: scale(1) rotateY(0deg); }
+
+    .slide.dark-slide {
+      background: radial-gradient(circle at 20% 20%, rgba(225, 29, 116, 0.22), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.25), transparent 45%),
+                  linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #e2e8f0;
+    }
+    .slide.dark-slide h1, .slide.dark-slide h2, .slide.dark-slide h3, .slide.dark-slide h4 { color: #ffffff; }
+    .slide.dark-slide .glass-card {
+      background: rgba(30, 41, 59, 0.65); border: 1px solid rgba(255, 255, 255, 0.16); color: #e2e8f0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .slide.dark-slide .muted { color: #94a3b8; }
+
+    .slide-inner { width: 100%; max-width: 1240px; margin: auto; transform-style: preserve-3d; }
+
+    .slide.active .anim-3d {
+      animation: cardEnter3D 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide.active .d1 { animation-delay: 0.06s; }
+    .slide.active .d2 { animation-delay: 0.14s; }
+    .slide.active .d3 { animation-delay: 0.22s; }
+    .slide.active .d4 { animation-delay: 0.30s; }
+    @keyframes cardEnter3D {
+      0% { opacity: 0; transform: translate3d(0, 28px, -60px) rotateX(8deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+    }
+    .glass-card:hover {
+      transform: translate3d(0, -6px, 18px) rotateX(2deg) rotateY(-2deg);
+      box-shadow: 0 26px 52px -12px rgba(225, 29, 116, 0.18), 0 10px 24px -6px rgba(37, 99, 235, 0.14);
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
+      color: var(--pink); background: rgba(225, 29, 116, 0.09); border: 1px solid rgba(225, 29, 116, 0.2);
+      padding: 5px 13px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .eyebrow.blue { color: var(--blue); background: rgba(37, 99, 235, 0.09); border-color: rgba(37, 99, 235, 0.2); }
+    h1 { font-family: var(--font-head); font-size: clamp(34px, 4.4vw, 56px); font-weight: 700; color: var(--text-dark); line-height: 1.08; letter-spacing: -1px; margin-bottom: 14px; }
+    h2 { font-family: var(--font-head); font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--text-dark); line-height: 1.15; letter-spacing: -0.6px; margin-bottom: 10px; }
+    h3 { font-family: var(--font-head); font-size: 18px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+    .lead { font-size: 15.5px; color: var(--text-body); line-height: 1.6; max-width: 720px; }
+    .muted { color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+    .grad-text { background: linear-gradient(135deg, #e11d74 0%, #8b5cf6 55%, #2563eb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+
+    .phone-3d-wrap { perspective: 1200px; display: flex; justify-content: center; align-items: center; gap: 18px; }
+    .phone-frame {
+      width: 240px; border-radius: 34px; padding: 10px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      box-shadow: 0 28px 60px -12px rgba(15, 23, 42, 0.35), 0 0 0 2px rgba(255,255,255,0.2) inset;
+      transform: rotateY(-10deg) rotateX(4deg);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: floatPhone 6s ease-in-out infinite alternate;
+    }
+    .phone-frame.flat { transform: rotateY(0deg) rotateX(0deg); animation: none; width: 210px; }
+    .phone-frame:hover { transform: rotateY(0deg) rotateX(0deg) scale(1.04); }
+    @keyframes floatPhone {
+      0% { transform: translateY(0px) rotateY(-8deg) rotateX(3deg); }
+      100% { transform: translateY(-10px) rotateY(-4deg) rotateX(1deg); }
+    }
+    .phone-screen {
+      width: 100%; aspect-ratio: 9 / 17.5; border-radius: 25px; overflow: hidden; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .phone-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .phone-caption { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--text-dark); margin-top: 8px; }
+
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(225,29,116,0.12), rgba(139,92,246,0.14));
+      color: var(--pink);
+    }
+    .icon-box.blue { background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(14,165,233,0.15)); color: var(--blue); }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--pink-soft); color: var(--pink); margin-top: 8px; }
+    .tag.blue { background: var(--ice-blue); color: var(--blue); }
+
+    .flow-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 22px; }
+    .flow-node { text-align: center; padding: 18px 12px; position: relative; }
+    .flow-num {
+      width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 10px;
+      background: linear-gradient(135deg, var(--pink), var(--lavender)); color: #fff;
+      font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .bubbles-stage { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 22px 0; flex-wrap: wrap; }
+    .bubble-3d {
+      border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
+      color: #fff; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.16), inset 0 8px 20px rgba(255,255,255,0.35);
+      transition: transform 0.4s ease;
+    }
+    .bubble-3d:hover { transform: translateY(-10px) scale(1.05); }
+    .b-tam { width: 250px; height: 250px; background: radial-gradient(circle at 30% 30%, #f472b6, #be185d); }
+    .b-sam { width: 210px; height: 210px; background: radial-gradient(circle at 30% 30%, #a78bfa, #6d28d9); }
+    .b-som { width: 175px; height: 175px; background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8); }
+
+    table.comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.comp-table th, table.comp-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(15,23,42,0.08); }
+    table.comp-table th { font-weight: 800; color: var(--text-dark); background: rgba(255,255,255,0.6); }
+    table.comp-table tr.glow-row { background: rgba(225, 29, 116, 0.08); font-weight: 700; }
+
+    .bar-chart { display: flex; align-items: flex-end; gap: 28px; height: 210px; padding: 18px 24px 0; border-bottom: 2px solid rgba(15,23,42,0.12); }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+    .bar-fill { width: 64px; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, var(--pink), var(--lavender)); transition: height 0.8s ease; box-shadow: 0 10px 24px rgba(225,29,116,0.22); }
+    .bar-fill.blue { background: linear-gradient(180deg, #38bdf8, #2563eb); }
+
+    .gantt-grid { display: grid; grid-template-columns: 220px repeat(4, 1fr); gap: 8px; align-items: center; font-size: 12.5px; }
+    .gantt-head { font-weight: 800; color: var(--text-dark); text-align: center; padding: 8px; background: rgba(255,255,255,0.7); border-radius: 10px; }
+    .gantt-bar { height: 28px; border-radius: 999px; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; background: linear-gradient(90deg, var(--pink), var(--lavender)); box-shadow: 0 6px 14px rgba(225,29,116,0.22); }
+    .gantt-bar.blue { background: linear-gradient(90deg, #38bdf8, #2563eb); box-shadow: 0 6px 14px rgba(37,99,235,0.22); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .gallery-item { text-align: center; }
+    .gallery-item img { width: 100%; aspect-ratio: 9 / 17.5; object-fit: cover; border-radius: 16px; border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 12px 26px rgba(15,23,42,0.14); transition: transform 0.3s ease; }
+    .gallery-item img:hover { transform: scale(1.06) translateY(-4px); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .flow-row, .gallery-grid { grid-template-columns: 1fr; }
+      .phone-3d-wrap { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <header>
+    <div class="brand" onclick="goToSlide(0)">
+      <div class="brand-badge">G</div>
+      <div class="brand-name">GlowUp</div>
+      <div class="brand-sub">AI Skincare &amp; Nutrition</div>
+    </div>
+    <div class="nav-center" id="nav-dots"></div>
+    <div class="nav-right">
+      <div class="slide-counter" id="slide-counter">01 / 19</div>
+      <button class="nav-btn" onclick="prevSlide()" title="Previous (Left Arrow)">←</button>
+      <button class="nav-btn" onclick="nextSlide()" title="Next (Right Arrow)">→</button>
+    </div>
+  </header>
+
+  <div class="deck-viewport">
+    <div class="deck-track" id="deck-track">
+
+      <!-- SLIDE 01: TITLE SLIDE -->
+      <section class="slide active" id="slide-1">
+        <div class="slide-inner hero-grid">
+          <div class="anim-3d d1">
+            <div class="eyebrow">✨ AI Beauty &amp; Personal Wellness</div>
+            <h1><span class="grad-text">GlowUp</span></h1>
+            <p class="lead" style="font-size: 20px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px;">
+              AI-Powered Skincare &amp; Nutrition Assistant
+            </p>
+            <p class="lead" style="margin-bottom: 20px;">
+              <strong>“Your Skin, Understood.”</strong> — Personalized face scanning, ingredient-first skincare routines, and daily nutrition guidance tailored to your gender, skin needs, and budget.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <span class="tag">🌸 Female Blush Experience</span>
+              <span class="tag blue">💎 Male Blue Experience</span>
+              <span class="tag" style="background: var(--lavender-soft); color: var(--lavender);">🤖 Gemini Vision AI</span>
+            </div>
+          </div>
+          <div class="phone-3d-wrap anim-3d d2">
+            <div>
+              <div class="phone-frame">
+                <div class="phone-screen"><img src="screenshots/screen_welcome.png" alt="GlowUp Welcome Screen" /></div>
+              </div>
+              <div class="phone-caption">Real App Welcome Screen</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 02: CURRENT PROBLEMS -->
+      <section class="slide" id="slide-2">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow">02 • Current Problems</div>
+            <h2>The Problem</h2>
+            <p class="lead" style="margin-bottom: 20px;">
+              Everyday users want healthier skin, but face confusion, guesswork, and fragmented advice.
+            </p>
+          </div>
+          <div class="grid-3 anim-3d d2">
+            <div class="glass-card">
+              <div class="icon-box">🔍</div>
+              <h3>Unknown Skin Type &amp; Zones</h3>
+              <p class="muted">People often do not understand their exact skin type or why different areas (T-zone vs. cheeks vs. under-eyes) behave differently.</p>
+            </div>
+            <div class="glass-card">
+              <div class="icon-box">🧴</div>
+              <h3>Unsuitable Routines</h3>
+              <p class="muted">Many users follow viral trends or harsh routines that damage their skin barrier instead of solving their real concern.</p>
+            </div>
+            <div class="glass-card">
+              <div class="icon-box blue">💸</div>
+              <h3>Product &amp; Budget Confusion</h3>
+              <p class="muted">Choosing suitable products is overwhelming, and personalized dermatological guidance can be expensive or inaccessible.</p>
+            </div>
+            <div class="glass-card">
+              <div class="icon-box">🥗</div>
+              <h3>Skincare &amp; Nutrition Separated</h3>
+              <p class="muted">Topical skincare and daily nutrition are almost always treated separately, even though hydration and nutrients directly affect skin health.</p>
+            </div>
+            <div class="glass-card">
+              <div class="icon-box blue">👨</div>
+              <h3>Lack of Male Personalization</h3>
+              <p class="muted">Most skincare apps cater only to women, leaving male users without dedicated routines or comfortable UI experiences.</p>
+            </div>
+            <div class="glass-card">
+              <div class="icon-box">📉</div>
+              <h3>No Consistent Tracking</h3>
+              <p class="muted">Users struggle to monitor skin improvements consistently over time after changing routines or diet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 03: OUR SOLUTIONS -->
+      <section class="slide" id="slide-3">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow">03 • Our Solution</div>
+            <h2>The GlowUp Solution</h2>
+            <p class="lead">One accessible mobile platform uniting AI facial diagnostics, unbiased ingredient guidance, and daily nutrition.</p>
+          </div>
+          <div class="flow-row anim-3d d2">
+            <div class="glass-card flow-node"><div class="flow-num">1</div><h3>Onboarding</h3><p class="muted">Sign in, choose gender theme &amp; age group.</p></div>
+            <div class="glass-card flow-node"><div class="flow-num">2</div><h3>AI Face Scan</h3><p class="muted">Validates uncovered face &amp; scans 5 zones.</p></div>
+            <div class="glass-card flow-node"><div class="flow-num">3</div><h3>Skin Report</h3><p class="muted">Clear clinical zone-by-zone skin analysis.</p></div>
+            <div class="glass-card flow-node"><div class="flow-num">4</div><h3>Skincare Routine</h3><p class="muted">AM/PM active ingredients &amp; PKR budget awareness.</p></div>
+            <div class="glass-card flow-node"><div class="flow-num">5</div><h3>Daily Nutrition</h3><p class="muted">NutriFlow nutrient suggestions for skin repair.</p></div>
+            <div class="glass-card flow-node"><div class="flow-num">6</div><h3>Progress Tracking</h3><p class="muted">Track skin vitality &amp; history over time.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 04: PRODUCT OVERVIEW -->
+      <section class="slide" id="slide-4">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow">04 • Product Overview</div>
+            <h2>Meet GlowUp</h2>
+            <p class="lead" style="margin-bottom: 20px;">
+              GlowUp is an AI-powered mobile application that helps users understand their skin through personalized analysis and provides skincare and nutrition guidance according to their individual needs.
+            </p>
+          </div>
+          <div class="phone-3d-wrap anim-3d d2">
+            <div>
+              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_home_female.png" alt="Dashboard" /></div></div>
+              <div class="phone-caption">Personalized Dashboard</div>
+            </div>
+            <div>
+              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_scan_captured.png" alt="Face Scan" /></div></div>
+              <div class="phone-caption">AI Face Capture</div>
+            </div>
+            <div>
+              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_report.png" alt="Clinical Report" /></div></div>
+              <div class="phone-caption">Clinical Skin Report</div>
+            </div>
+            <div>
+              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_routine.png" alt="Routine" /></div></div>
+              <div class="phone-caption">AM/PM Ingredient Routine</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 05: FEATURES & USPs -->
+      <section class="slide" id="slide-5">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow">05 • Features &amp; USPs</div>
+            <h2>Features That Make Us Different</h2>
+          </div>
+          <div class="grid-4 anim-3d d2" style="margin-top: 14px;">
+            <div class="glass-card"><h3>1. AI Skin Scanning</h3><p class="muted">Gemini Vision validates an unobstructed face and rejects masks or non-faces.</p></div>
+            <div class="glass-card"><h3>2. Zone Skin Analysis</h3><p class="muted">Evaluates Forehead, Under-Eyes, Cheeks, Nose/T-Zone, and Chin individually.</p></div>
+            <div class="glass-card"><h3>3. Gender Experience</h3><p class="muted">Soft Blush Pink theme for females &amp; Modern Blue theme for males.</p></div>
+            <div class="glass-card"><h3>4. Age Personalization</h3><p class="muted">Adapts barrier, hydration, and anti-aging priorities to user age group.</p></div>
+            <div class="glass-card"><h3>5. Custom Routines</h3><p class="muted">Clear AM, PM &amp; Weekly active ingredients explaining what each step cures.</p></div>
+            <div class="glass-card"><h3>6. PKR Budget Awareness</h3><p class="muted">Accessible guidance without forcing expensive imported brands or in-app sales.</p></div>
+            <div class="glass-card"><h3>7. Daily Nutrition</h3><p class="muted">NutriFlow pairs skin issues with daily nutrient intake (Protein, Carbs, Omega-3).</p></div>
+            <div class="glass-card"><h3>8. Progress Tracking</h3><p class="muted">Profile &amp; scan history to monitor skin barrier recovery consistently.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 06: TIME CONTEXT — WHY NOW? -->
+      <section class="slide" id="slide-6">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow blue">06 • Time Context</div>
+            <h2>Why Now?</h2>
+            <p class="lead" style="margin-bottom: 18px;">Five converging shifts make GlowUp timely and essential today.</p>
+          </div>
+          <div class="grid-2 anim-3d d2">
+            <div class="glass-card"><h3>🌿 Rising Skincare &amp; Wellness Focus</h3><p class="muted">Young adults, students, and professionals are actively investing in preventive skin barrier care rather than quick-fix cosmetics.</p></div>
+            <div class="glass-card"><h3>🤖 Multimodal AI Accessibility</h3><p class="muted">Modern Vision AI models can now inspect facial zones directly from smartphone cameras with real-time structured feedback.</p></div>
+            <div class="glass-card"><h3>🥗 Inside-Out Health Awareness</h3><p class="muted">Users increasingly recognize that hydration, sugar intake, protein, and micronutrients directly shape skin clarity.</p></div>
+            <div class="glass-card"><h3>📱 Demand for Personalized Digital Guidance</h3><p class="muted">People prefer tailored, unbiased mobile guidance over expensive clinic visits or sponsored influencer ads.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 07: MARKET SIZE & OPPORTUNITY (BUBBLES) -->
+      <section class="slide" id="slide-7">
+        <div class="slide-inner" style="text-align: center;">
+          <div class="anim-3d d1">
+            <div class="eyebrow">07 • Market Opportunity</div>
+            <h2>Market Size: TAM / SAM / SOM</h2>
+            <p class="muted" style="max-width: 720px; margin: 0 auto;">Prioritizing Pakistan as our initial launch market across digital wellness, skincare, and AI personal care.</p>
+          </div>
+          <div class="bubbles-stage anim-3d d2">
+            <div class="bubble-3d b-tam">
+              <div style="font-size: 11px; font-weight: 800; letter-spacing: 1px;">TAM • TOTAL MARKET</div>
+              <div style="font-size: 26px; font-weight: 800; margin: 6px 0;">Global / Regional</div>
+              <div style="font-size: 11.5px; opacity: 0.92;">Digital Skincare, Beauty Tech &amp; Wellness App Users<br><em>(Research Estimate Placeholder)</em></div>
+            </div>
+            <div class="bubble-3d b-sam">
+              <div style="font-size: 11px; font-weight: 800; letter-spacing: 1px;">SAM • SERVICEABLE</div>
+              <div style="font-size: 24px; font-weight: 800; margin: 6px 0;">Pakistan Urban</div>
+              <div style="font-size: 11.5px; opacity: 0.92;">Smartphone Users Aged 16–40 Seeking Skincare &amp; Diet Guidance<br><em>(Estimate Placeholder)</em></div>
+            </div>
+            <div class="bubble-3d b-som">
+              <div style="font-size: 11px; font-weight: 800; letter-spacing: 1px;">SOM • OBTAINABLE</div>
+              <div style="font-size: 22px; font-weight: 800; margin: 6px 0;">Initial Launch</div>
+              <div style="font-size: 11px; opacity: 0.92;">Early Adopters in Major Pakistani Universities &amp; Cities<br><em>(Year 1–3 Target)</em></div>
+            </div>
+          </div>
+          <div class="glass-card anim-3d d3" style="max-width: 820px; margin: 0 auto; padding: 12px 18px;">
+            <p class="muted"><strong>Note on Market Figures:</strong> Exact monetary TAM/SAM/SOM figures are marked as research-required placeholders to avoid inventing unverified statistics.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 08: TARGET AUDIENCE -->
+      <section class="slide" id="slide-8">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow">08 • Target Audience</div>
+            <h2>Who We Serve</h2>
+            <p class="lead" style="margin-bottom: 18px;">Designed for diverse everyday users seeking clear, affordable skincare and nutrition guidance.</p>
+          </div>
+          <div class="grid-3 anim-3d d2">
+            <div class="glass-card"><h3>🌸 Female Skincare Users</h3><p class="muted"><strong>Bio:</strong> Ages 18–35 • Soft Blush Pink UI.<br><strong>Focus:</strong> Hydration, barrier repair, dark circles, sun protection &amp; clean routines.</p><span class="tag">Primary Segment</span></div>
+            <div class="glass-card"><h3>💎 Male Skincare Users</h3><p class="muted"><strong>Bio:</strong> Ages 18–35 • Modern Blue UI.<br><strong>Focus:</strong> Oil/T-zone control, pores, simple 3-step routines without clutter.</p><span class="tag blue">High-Growth Segment</span></div>
+            <div class="glass-card"><h3>🎓 University Students</h3><p class="muted"><strong>Bio:</strong> Ages 18–24 • Budget-conscious.<br><strong>Focus:</strong> PKR-aware ingredient guidance and quick daily nutrition tips.</p><span class="tag">Campus Early Adopters</span></div>
+            <div class="glass-card"><h3>💼 Working Professionals</h3><p class="muted"><strong>Bio:</strong> Ages 24–40 • Time-pressed.<br><strong>Focus:</strong> Fast morning/evening routines, fatigue &amp; screen-stress eye care.</p><span class="tag blue">Premium Potential</span></div>
+            <div class="glass-card"><h3>🥗 Wellness &amp; Nutrition Seekers</h3><p class="muted"><strong>Psychographic:</strong> Prefer natural inside-out healing.<br><strong>Focus:</strong> Daily NutriFlow protein, carb &amp; hydration habits.</p><span class="tag">Daily Retention</span></div>
+            <div class="glass-card"><h3>💡 Unbiased Care Seekers</h3><p class="muted"><strong>Psychographic:</strong> Tired of sponsored ads.<br><strong>Focus:</strong> Honest guidance with zero in-app product selling.</p><span class="tag blue">Trust-Driven</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 09: COMPETITOR LANDSCAPE -->
+      <section class="slide" id="slide-9">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow blue">09 • Competitor Landscape</div>
+            <h2>The Competitive Landscape</h2>
+          </div>
+          <div class="glass-card anim-3d d2" style="margin-top: 14px; overflow-x: auto;">
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th>Platform / Alternative</th>
+                  <th>AI Skin Scan</th>
+                  <th>Custom Routine</th>
+                  <th>Daily Nutrition</th>
+                  <th>Gender Themes</th>
+                  <th>PKR Budget Focus</th>
+                  <th>No Marketplace Bias</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="glow-row">
+                  <td>✨ GlowUp (Ours)</td>
+                  <td>✅ 5-Zone Vision AI</td>
+                  <td>✅ Ingredient-First</td>
+                  <td>✅ NutriFlow Daily</td>
+                  <td>✅ Pink &amp; Blue</td>
+                  <td>✅ Built-in PKR</td>
+                  <td>✅ 100% Unbiased</td>
+                </tr>
+                <tr><td>TroveSkin</td><td>✅ Basic Scan</td><td>✅ Product-Linked</td><td>❌ No</td><td>❌ Single UI</td><td>❌ Global USD</td><td>⚠️ Affiliate Links</td></tr>
+                <tr><td>YouCam Makeup / AI</td><td>✅ Cosmetic Scan</td><td>⚠️ Branded</td><td>❌ No</td><td>❌ Female Focus</td><td>❌ No</td><td>❌ Brand Promotions</td></tr>
+                <tr><td>SkinVision</td><td>⚠️ Mole Check Only</td><td>❌ No</td><td>❌ No</td><td>❌ No</td><td>❌ EUR/USD</td><td>✅ Medical</td></tr>
+                <tr><td>MyFitnessPal</td><td>❌ No</td><td>❌ No</td><td>✅ Calorie Logging</td><td>❌ Neutral</td><td>❌ Global</td><td>✅ Yes</td></tr>
+                <tr><td>In-Person Dermatologist</td><td>✅ Clinical</td><td>✅ Prescription</td><td>⚠️ Rarely</td><td>✅ Yes</td><td>❌ High Visit Fee</td><td>⚠️ Clinic Brands</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: BUSINESS MODEL -->
+      <section class="slide" id="slide-10">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow">10 • Business Model</div>
+            <h2>How GlowUp Makes Money</h2>
+            <p class="lead" style="margin-bottom: 18px;">Proposed freemium subscription model in PKR — <strong>no in-app product marketplace</strong> so advice stays 100% unbiased.</p>
+          </div>
+          <div class="grid-2 anim-3d d2">
+            <div class="glass-card">
+              <div class="eyebrow blue">Proposed Free Plan • ₨ 0 / month</div>
+              <h3>Essential Skin &amp; Nutrition</h3>
+              <ul style="margin-left: 18px; line-height: 1.9; font-size: 14px;">
+                <li>Basic application access &amp; gender-themed dashboard</li>
+                <li>Limited monthly AI face skin scans</li>
+                <li>Basic AM/PM skincare routine guidance</li>
+                <li>General daily NutriFlow nutrition tips</li>
+              </ul>
+            </div>
+            <div class="glass-card" style="border: 2px solid rgba(225,29,116,0.35);">
+              <div class="eyebrow">Proposed Premium Plan • ₨ 600–900 PKR / month (Illustrative)</div>
+              <h3>Complete AI Personalization</h3>
+              <ul style="margin-left: 18px; line-height: 1.9; font-size: 14px;">
+                <li>Unlimited AI facial zone scans &amp; full PDF clinical reports</li>
+                <li>Detailed ingredient routines tailored to skin changes</li>
+                <li>Personalized daily NutriFlow diet &amp; hydration tracking</li>
+                <li>Extended Before/After skin progress timeline</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: REVENUE PROJECTIONS -->
+      <section class="slide" id="slide-11">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow blue">11 • Financial Outlook</div>
+            <h2>Illustrative 3-Year Revenue Projections</h2>
+            <p class="muted">Projected subscription income based on illustrative assumptions (not actual historical revenue).</p>
+          </div>
+          <div class="grid-2 anim-3d d2" style="margin-top: 16px; align-items: center;">
+            <div class="glass-card">
+              <h3>Projected Annual Revenue (PKR)</h3>
+              <div class="bar-chart">
+                <div class="bar-col">
+                  <div style="font-size: 12px; font-weight: 800; color: var(--pink);">₨ 3.6M</div>
+                  <div class="bar-fill" style="height: 36%;"></div>
+                  <div style="font-size: 12px; font-weight: 700;">Year 1</div>
+                </div>
+                <div class="bar-col">
+                  <div style="font-size: 12px; font-weight: 800; color: var(--lavender);">₨ 18.0M</div>
+                  <div class="bar-fill" style="height: 64%;"></div>
+                  <div style="font-size: 12px; font-weight: 700;">Year 2</div>
+                </div>
+                <div class="bar-col">
+                  <div style="font-size: 12px; font-weight: 800; color: var(--blue);">₨ 54.0M</div>
+                  <div class="bar-fill blue" style="height: 94%;"></div>
+                  <div style="font-size: 12px; font-weight: 700;">Year 3</div>
+                </div>
+              </div>
+            </div>
+            <div class="glass-card">
+              <h3>Key Projection Assumptions</h3>
+              <table class="comp-table" style="font-size: 12.5px;">
+                <tr><th>Metric (Illustrative)</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+                <tr><td>Est. Free Users</td><td>10,000</td><td>40,000</td><td>100,000</td></tr>
+                <tr><td>Est. Paid Users (5–7.5%)</td><td>500</td><td>2,500</td><td>7,500</td></tr>
+                <tr><td>Proposed Price / Mo</td><td>₨ 600</td><td>₨ 600</td><td>₨ 600</td></tr>
+                <tr><td>Monthly Revenue</td><td>₨ 300K</td><td>₨ 1.5M</td><td>₨ 4.5M</td></tr>
+                <tr><td>Annual Revenue</td><td><strong>₨ 3.6M</strong></td><td><strong>₨ 18.0M</strong></td><td><strong>₨ 54.0M</strong></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: UNIT FINANCIALS -->
+      <section class="slide" id="slide-12">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow">12 • Unit Economics</div>
+            <h2>Understanding Our Unit Financials</h2>
+            <p class="muted">Illustrative unit model showing how each premium subscriber generates sustainable margin.</p>
+          </div>
+          <div class="grid-3 anim-3d d2" style="margin-top: 16px;">
+            <div class="glass-card">
+              <h3>ARPU (Monthly)</h3>
+              <div style="font-size: 28px; font-weight: 800; color: var(--pink); margin: 6px 0;">₨ 600 PKR</div>
+              <p class="muted">Average Revenue Per Premium User per month (illustrative proposed tier).</p>
+            </div>
+            <div class="glass-card">
+              <h3>CAC (Acquisition Cost)</h3>
+              <div style="font-size: 28px; font-weight: 800; color: var(--blue); margin: 6px 0;">₨ 900 PKR</div>
+              <p class="muted">Estimated digital + campus marketing cost to acquire one paying user.</p>
+            </div>
+            <div class="glass-card">
+              <h3>Servicing Cost / User</h3>
+              <div style="font-size: 28px; font-weight: 800; color: var(--lavender); margin: 6px 0;">~₨ 90 / mo</div>
+              <p class="muted">Estimated Gemini Vision API + cloud hosting cost per active user.</p>
+            </div>
+            <div class="glass-card">
+              <h3>Gross Profit Margin</h3>
+              <div style="font-size: 26px; font-weight: 800; color: #059669; margin: 6px 0;">~85%</div>
+              <p class="muted">Formula: <code>(ARPU − Servicing) / ARPU</code> = (600 − 90) / 600.</p>
+            </div>
+            <div class="glass-card">
+              <h3>LTV (Customer Value)</h3>
+              <div style="font-size: 26px; font-weight: 800; color: var(--text-dark); margin: 6px 0;">₨ 3,600+ PKR</div>
+              <p class="muted">Formula: <code>ARPU × Avg Lifespan (6 mo)</code> = ~4.0× LTV:CAC ratio.</p>
+            </div>
+            <div class="glass-card">
+              <h3>Payback Period</h3>
+              <div style="font-size: 26px; font-weight: 800; color: var(--pink); margin: 6px 0;">~1.8 Months</div>
+              <p class="muted">CAC recovered within two billing cycles of a retained premium user.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: GO-TO-MARKET STRATEGY -->
+      <section class="slide" id="slide-13">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow blue">13 • Go-to-Market</div>
+            <h2>Entering the Market</h2>
+            <p class="lead" style="margin-bottom: 18px;">Focused rollout starting in Pakistan before expanding regionally.</p>
+          </div>
+          <div class="grid-3 anim-3d d2">
+            <div class="glass-card"><div class="icon-box">🇵🇰</div><h3>Phase 1: Pakistan Campus Launch</h3><p class="muted">Launch in major Pakistani cities (Lahore, Karachi, Islamabad) targeting university students &amp; young adults with free AI scans.</p></div>
+            <div class="glass-card"><div class="icon-box blue">🤝</div><h3>Phase 2: Wellness Partnerships</h3><p class="muted">Collaborate with skincare educators, nutritionists, and student wellness clubs for credible community demos.</p></div>
+            <div class="glass-card"><div class="icon-box">🌍</div><h3>Phase 3: Regional Expansion</h3><p class="muted">Scale into broader South Asian &amp; MENA markets with localized diet suggestions and regional affordability.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: MARKETING STRATEGY -->
+      <section class="slide" id="slide-14">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow">14 • Marketing Strategy</div>
+            <h2>Growth &amp; Retention Strategy</h2>
+          </div>
+          <div class="grid-2 anim-3d d2" style="margin-top: 16px;">
+            <div class="glass-card"><h3>🎥 Educational Short-Form Content</h3><p class="muted">Short reels explaining "What your T-zone scan means" &amp; "Eat for your skin barrier" rather than pushing sponsored products.</p></div>
+            <div class="glass-card"><h3>🌸💎 Dual-Gender Campaigns</h3><p class="muted">Separate relatable creatives for women (glow, hydration, barrier) and men (oil control, simple 3-step care).</p></div>
+            <div class="glass-card"><h3>🔁 Viral Skin-Score Sharing</h3><p class="muted">Shareable clinical report summaries and friend referrals that unlock bonus AI scan credits.</p></div>
+            <div class="glass-card"><h3>📅 Daily Habit Retention</h3><p class="muted">Morning/evening routine check-ins and daily NutriFlow reminders keep users engaged long-term.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: BRANDING (COLORS & THEMES) -->
+      <section class="slide" id="slide-15">
+        <div class="slide-inner hero-grid">
+          <div class="anim-3d d1">
+            <div class="eyebrow">15 • Branding &amp; Visual Identity</div>
+            <h2>Colors, Themes &amp; Dual Experience</h2>
+            <p class="lead" style="margin-bottom: 16px;">A cohesive luxury beauty-tech identity uniting clinical trust with personal warmth.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="glass-card" style="padding: 12px 16px;"><strong>🌸 Soft Blush Pink &amp; Pale Rose:</strong> Primary GlowUp brand &amp; Female beauty dashboard.</div>
+              <div class="glass-card" style="padding: 12px 16px;"><strong>💎 Cobalt &amp; Icy Blue:</strong> Modern Male experience &amp; AI technology signals.</div>
+              <div class="glass-card" style="padding: 12px 16px;"><strong>🔮 Lavender &amp; Deep Navy:</strong> AI intelligence gradients &amp; high-contrast clinical typography.</div>
+            </div>
+          </div>
+          <div class="phone-3d-wrap anim-3d d2">
+            <div>
+              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_gender.png" alt="Gender Themes" /></div></div>
+              <div class="phone-caption">Gender Theme Selection</div>
+            </div>
+            <div>
+              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_profile.png" alt="Profile Theme Switcher" /></div></div>
+              <div class="phone-caption">Pink / Blue Switcher</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 16: EXECUTION ROADMAP (GANTT CHART) -->
+      <section class="slide" id="slide-16">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow blue">16 • Execution Roadmap</div>
+            <h2>12-Month Execution Gantt Chart</h2>
+          </div>
+          <div class="glass-card anim-3d d2" style="margin-top: 16px;">
+            <div class="gantt-grid">
+              <div class="gantt-head" style="text-align: left;">Workstream</div>
+              <div class="gantt-head">Q1 • Build</div>
+              <div class="gantt-head">Q2 • Beta</div>
+              <div class="gantt-head">Q3 • Launch</div>
+              <div class="gantt-head">Q4 • Scale</div>
+
+              <div><strong>AI Face Scan &amp; Mask Guard</strong></div>
+              <div class="gantt-bar" style="grid-column: 2 / 3;">Core Vision AI</div><div></div><div></div><div></div>
+
+              <div><strong>Clinical Report &amp; Routines</strong></div>
+              <div class="gantt-bar blue" style="grid-column: 2 / 4;">Zone Diagnostics &amp; AM/PM</div><div></div><div></div>
+
+              <div><strong>NutriFlow Diet Module</strong></div>
+              <div></div><div class="gantt-bar" style="grid-column: 3 / 4;">Nutrient Plan</div><div></div><div></div>
+
+              <div><strong>Pakistan Campus Beta</strong></div>
+              <div></div><div class="gantt-bar blue" style="grid-column: 3 / 5;">User Testing &amp; Feedback</div><div></div>
+
+              <div><strong>Premium Tier &amp; Growth</strong></div>
+              <div></div><div></div><div class="gantt-bar" style="grid-column: 4 / 6;">PKR Subscriptions &amp; Scale</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 17: AI & TECHNICAL ARCHITECTURE (DARK CONTRAST SLIDE) -->
+      <section class="slide dark-slide" id="slide-17">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow" style="color: #f472b6; border-color: rgba(244,114,182,0.35);">17 • AI &amp; System Architecture</div>
+            <h2>Powered by Gemini Multimodal Vision AI</h2>
+            <p class="lead" style="color: #cbd5e1; margin-bottom: 20px;">Real-time image validation, 5-zone facial analysis, and dynamic routine/diet synthesis with zero static formulas.</p>
+          </div>
+          <div class="grid-3 anim-3d d2">
+            <div class="glass-card"><h3>📱 Client Layer</h3><p class="muted">Mobile &amp; Web UI with live camera capture, gallery upload, and Female Pink / Male Blue theme switching.</p></div>
+            <div class="glass-card"><h3>⚙️ Express.js API</h3><p class="muted">Node.js backend (<code>/api/analyze-skin</code>) handling secure multipart image uploads and structured JSON validation.</p></div>
+            <div class="glass-card"><h3>🧠 Gemini Vision AI</h3><p class="muted"><code>gemini-flash-latest</code> + fallback chain rejects masks/non-faces and outputs zone scores, routines &amp; NutriFlow plans.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 18: REAL APP SCREENS SHOWCASE -->
+      <section class="slide" id="slide-18">
+        <div class="slide-inner">
+          <div class="anim-3d d1">
+            <div class="eyebrow">18 • Live Application Walkthrough</div>
+            <h2>Real Screens From Our GlowUp App</h2>
+          </div>
+          <div class="gallery-grid anim-3d d2" style="margin-top: 16px;">
+            <div class="gallery-item"><img src="screenshots/screen_auth.png" alt="Sign In" /><div class="phone-caption">Sign In / Sign Up</div></div>
+            <div class="gallery-item"><img src="screenshots/screen_issues.png" alt="Detected Issues" /><div class="phone-caption">Detected Skin Issues</div></div>
+            <div class="gallery-item"><img src="screenshots/screen_report.png" alt="Clinical Report" /><div class="phone-caption">Full Clinical Report</div></div>
+            <div class="gallery-item"><img src="screenshots/screen_routine.png" alt="Skincare Routine" /><div class="phone-caption">Ingredient Routine</div></div>
+            <div class="gallery-item"><img src="screenshots/screen_nutriflow.png" alt="NutriFlow" /><div class="phone-caption">NutriFlow Diet Plan</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 19: CLOSING SLIDE (DARK CONTRAST SLIDE) -->
+      <section class="slide dark-slide" id="slide-19">
+        <div class="slide-inner" style="text-align: center;">
+          <div class="anim-3d d1">
+            <div class="eyebrow" style="color: #f472b6; border-color: rgba(244,114,182,0.35);">19 • Thank You</div>
+            <h1 style="font-size: clamp(38px, 5vw, 62px);"><span class="grad-text">GlowUp</span></h1>
+            <p class="lead" style="color: #e2e8f0; margin: 0 auto 22px; font-size: 20px;">
+              <strong>“Your Skin, Understood.”</strong><br />
+              Personalized AI Skin Analysis • Unbiased Skincare Routines • Daily Nutrition Guidance
+            </p>
+            <div class="glass-card" style="display: inline-block; padding: 16px 28px;">
+              <div style="font-size: 14px; font-weight: 700; color: #fff;">Questions &amp; Live Demo</div>
+              <div style="font-size: 12.5px; color: #94a3b8; margin-top: 4px;">GitHub: github.com/noorussaba12/Glowup-project</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    const totalSlides = 19;
+    let currentSlide = 0;
+    const track = document.getElementById('deck-track');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsWrap = document.getElementById('nav-dots');
+    const counter = document.getElementById('slide-counter');
+
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+      dot.title = 'Slide ' + (i + 1);
+      dot.onclick = () => goToSlide(i);
+      dotsWrap.appendChild(dot);
+    }
+
+    function goToSlide(index) {
+      currentSlide = Math.max(0, Math.min(totalSlides - 1, index));
+      track.style.transform = `translate3d(-${currentSlide * 100}vw, 0, 0)`;
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
+      document.querySelectorAll('.nav-dot').forEach((d, idx) => d.classList.toggle('active', idx === currentSlide));
+      const num = String(currentSlide + 1).padStart(2, '0');
+      counter.innerText = `${num} / ${totalSlides}`;
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+  </script>
+</body>
+</html>

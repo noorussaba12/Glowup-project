@@ -22,6 +22,10 @@ app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 const staticPath = path.join(__dirname, '..', 'glow_web_preview');
 app.use(express.static(staticPath));
 
+// Serve GlowUp 19-slide 3D presentation deck
+const presentationPath = path.join(__dirname, '..', 'presentation');
+app.use('/presentation', express.static(presentationPath));
+
 // Multer storage in memory/temp for image processing
 const upload = multer({
   dest: path.join(__dirname, 'uploads'),
