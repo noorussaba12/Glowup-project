@@ -67,8 +67,8 @@ const EXPECTED_CONCERN_IDS = [
  * Receives multipart face image and optional questionnaire answers.
  */
 app.post('/api/analyze-skin', upload.single('image'), async (req, res) => {
+  const file = req.file;
   try {
-    const file = req.file;
     const questionnaireRaw = req.body.questionnaire;
     let questionnaire = {};
     if (questionnaireRaw) {
@@ -77,41 +77,26 @@ app.post('/api/analyze-skin', upload.single('image'), async (req, res) => {
       } catch (_) {}
     }
 
-    const clientMetricsRaw = req.body.clientMetrics;
-    let clientMetrics = null;
-    if (clientMetricsRaw) {
-      try {
-        clientMetrics = typeof clientMetricsRaw === 'string' ? JSON.parse(clientMetricsRaw) : clientMetricsRaw;
-      } catch (_) {}
+    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+    if (!apiKey) {
+      return res.status(500).json({ error: 'Gemini API key is not configured.' });
+    }
+    if (!file) {
+      return res.status(400).json({ error: 'No face image was uploaded for analysis.' });
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
-
-    if (apiKey && apiKey.trim().length > 10 && file) {
-      try {
-        const aiResult = await callGeminiVisionAnalysis(file.path, questionnaire, apiKey);
-        // Clean up temporary upload
-        if (fs.existsSync(file.path)) fs.unlinkSync(file.path);
-        return res.json(aiResult);
-      } catch (geminiError) {
-        console.error('Gemini Vision API error (falling back to clinical rules engine):', geminiError.message);
-      }
-    }
-
-    // Clean up temporary upload if exists
-    if (file && fs.existsSync(file.path)) {
-      fs.unlinkSync(file.path);
-    }
-
-    // Default Clinical Dermatological Analysis Engine with real image metrics
-    const fallbackResult = generateClinicalDermAnalysis(questionnaire, file, clientMetrics);
-    return res.json(fallbackResult);
+    const aiResult = await callGeminiVisionAnalysis(file.path, questionnaire, apiKey);
+    return res.json(aiResult);
   } catch (error) {
     console.error('Error in /api/analyze-skin:', error);
-    res.status(500).json({
-      error: 'Failed to analyze skin image',
+    return res.status(502).json({
+      error: 'AI Vision analysis failed. Please try again.',
       details: error.message,
     });
+  } finally {
+    if (file && fs.existsSync(file.path)) {
+      try { fs.unlinkSync(file.path); } catch (_) {}
+    }
   }
 });
 
@@ -393,10 +378,89 @@ Return ONLY valid raw JSON matching this exact structure:
     { "name": "Broad-Spectrum SPF 50+", "targetZone": "Entire Face", "benefit": "Essential photoprotection against UVA/UVB barrier degradation" }
   ],
   "red_flags": [],
-  "notes": "Full facial zone clinical scan evaluated successfully."
+  "what_you_are_doing_right": [
+    "2-3 specific positive observations based on the visible skin in this photo"
+  ],
+  "what_needs_correction": [
+    "2-3 specific issues observed in the visible skin that need care"
+  ],
+  "skincare_routine": {
+    "amSteps": [
+      {
+        "step": "Step 1",
+        "ingredient": "Exact active/type (e.g. Gentle pH 5.5 Cleanser, Niacinamide 5%, Ceramide Moisturizer, Broad-Spectrum SPF 50+)",
+        "whatToLookFor": "Short label-reading guide (NO brand names, NO prices)",
+        "curesProblem": "Exact skin problem from this scan it cures",
+        "cureDetail": "1-2 sentences explaining how it cures that scanned problem",
+        "howToUse": "Clear application instruction"
+      }
+    ],
+    "pmSteps": [
+      {
+        "step": "Step 1",
+        "ingredient": "Exact active/type (e.g. Salicylic Acid 2% BHA, Centella Asiatica, Retinol 0.2%, Ceramide Night Cream)",
+        "whatToLookFor": "Short label-reading guide (NO brand names, NO prices)",
+        "curesProblem": "Exact skin problem from this scan it cures",
+        "cureDetail": "1-2 sentences explaining how it cures that scanned problem",
+        "howToUse": "Clear application instruction"
+      }
+    ],
+    "weeklySteps": [
+      {
+        "step": "1x / Week",
+        "ingredient": "Weekly active/mask type (NO brand names)",
+        "whatToLookFor": "What to look for on label",
+        "curesProblem": "Skin problem it helps",
+        "cureDetail": "How it helps",
+        "howToUse": "How to apply"
+      }
+    ],
+    "avoidList": [
+      { "item": "Ingredient to avoid", "reason": "Why it harms this user's scanned skin" }
+    ]
+  },
+  "nutriflow_diet": {
+    "focusSummary": "Short summary of priority nutrients for this user's skin scan",
+    "waterTarget": "2.5 - 3.0 Liters daily",
+    "slots": [
+      {
+        "id": "morning",
+        "badge": "🌅 MORNING (BREAKFAST)",
+        "nutrients": ["Lean Protein", "Vitamin C", "Hydrating Fluids"],
+        "suggestion": "Flexible nutrient intake suggestion (NO full recipes, NO strict single dish)",
+        "skinBenefit": "How these nutrients reduce this user's scanned skin problem"
+      },
+      {
+        "id": "afternoon",
+        "badge": "☀️ AFTERNOON (LUNCH)",
+        "nutrients": ["Complex Carbohydrates", "Dietary Fiber", "Zinc"],
+        "suggestion": "Flexible nutrient intake suggestion",
+        "skinBenefit": "How these nutrients help this user's scanned skin"
+      },
+      {
+        "id": "evening",
+        "badge": "🌆 EVENING (SNACK)",
+        "nutrients": ["Healthy Fats (Omega-3)", "Antioxidants"],
+        "suggestion": "Flexible nutrient intake suggestion",
+        "skinBenefit": "How these nutrients help this user's scanned skin"
+      },
+      {
+        "id": "night",
+        "badge": "🌙 NIGHT (DINNER)",
+        "nutrients": ["Light Protein", "Vitamin A / Beta-Carotene", "Magnesium"],
+        "suggestion": "Flexible nutrient intake suggestion",
+        "skinBenefit": "How these nutrients support overnight skin repair"
+      }
+    ],
+    "limitItems": [
+      { "item": "Food/habit to limit", "why": "Why limiting it helps this user's scanned skin" }
+    ]
+  },
+  "notes": "Summary of the full facial zone clinical scan."
 }
 
-Ensure all scores (0-100) and statuses accurately reflect the visible pixels in the photo.
+Ensure all scores (0-100), statuses, skincare_routine, and nutriflow_diet accurately reflect the visible pixels in the photo.
+NEVER recommend branded skincare products or prices. Only recommend active ingredients and nutrient intakes.
 Do NOT diagnose medical diseases. Do not recommend prescription drugs. Output valid raw JSON only without markdown codeblocks.`;
 
   const preferredModel = process.env.AI_MODEL_NAME || 'gemini-flash-latest';
@@ -902,25 +966,22 @@ app.post('/api/analyze-food-photo', upload.single('photo'), async (req, res) => 
       console.warn('Could not load ingredients for food mapping:', e.message);
     }
 
-    // Default healthy Pakistani kitchen staples detected
-    const fallbackDetections = [
-      { name: 'Fresh Tomatoes', confidence: 0.96, mapped_ingredient_id: 'tomato' },
-      { name: 'Farm Eggs', confidence: 0.98, mapped_ingredient_id: 'eggs' },
-      { name: 'Fresh Cucumber', confidence: 0.92, mapped_ingredient_id: 'cucumber' },
-      { name: 'Plain Fresh Yogurt (Dahi)', confidence: 0.89, mapped_ingredient_id: 'dahi_plain' },
-      { name: 'Yellow Moong Lentils (Daal)', confidence: 0.87, mapped_ingredient_id: 'daal_moong' }
-    ];
-
     // Check if Gemini API key exists for real vision detection
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (apiKey && apiKey.trim().length > 10 && file) {
-      try {
-        const imageBytes = fs.readFileSync(file.path);
-        const base64Image = imageBytes.toString('base64');
-        const modelName = process.env.AI_MODEL_NAME || 'gemini-3-flash-preview';
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+    if (!apiKey || !file) {
+      if (file && fs.existsSync(file.path)) fs.unlinkSync(file.path);
+      return res.status(400).json({
+        image_quality: { usable: false, issues: ['Missing food image or API key'] },
+        detected_foods: [],
+        notes: 'Please upload a clear photo of your food or kitchen items.'
+      });
+    }
 
-        const prompt = `Analyze this photo of food/ingredients/kitchen items.
+    const imageBytes = fs.readFileSync(file.path);
+    const base64Image = imageBytes.toString('base64');
+    const modelChain = [process.env.AI_MODEL_NAME || 'gemini-flash-latest', 'gemini-3.1-flash-lite'];
+
+    const prompt = `Analyze this photo of food/ingredients/kitchen items.
 Return ONLY valid JSON matching this exact schema:
 {
   "image_quality": { "usable": true, "issues": [] },
@@ -931,9 +992,13 @@ Return ONLY valid JSON matching this exact schema:
 }
 If the image is blurry, dark, or has no food items, set usable to false and list issues.`;
 
+    for (const modelName of modelChain) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
         const response = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(15000),
           body: JSON.stringify({
             contents: [
               {
@@ -961,38 +1026,21 @@ If the image is blurry, dark, or has no food items, set usable to false and list
           const jsonMatch = rawText ? rawText.match(/\{[\s\S]*\}/) : null;
           if (jsonMatch) {
             const parsed = JSON.parse(jsonMatch[0]);
-            if (parsed.detected_foods && Array.isArray(parsed.detected_foods)) {
-              parsed.detected_foods.forEach(f => {
-                const match = availableIngredients.find(ing =>
-                  ing.name.toLowerCase().includes(f.name.toLowerCase()) ||
-                  f.name.toLowerCase().includes(ing.id.toLowerCase())
-                );
-                if (match) f.mapped_ingredient_id = match.id;
-              });
-            }
             if (file && fs.existsSync(file.path)) fs.unlinkSync(file.path);
             return res.json(parsed);
           }
         }
       } catch (geminiError) {
-        console.error('Gemini Food Vision error:', geminiError.message);
+        console.warn(`Gemini Food Vision (${modelName}) error:`, geminiError.message);
       }
     }
 
-    // Clean up temp file
     if (file && fs.existsSync(file.path)) fs.unlinkSync(file.path);
-
-    // Reliable standard vision detection response
-    const response = {
-      image_quality: {
-        usable: true,
-        issues: [],
-      },
-      detected_foods: fallbackDetections,
-      notes: 'Recognized 5 nutritious whole food staples suitable for hydration and barrier recovery.',
-    };
-
-    res.json(response);
+    return res.status(502).json({
+      image_quality: { usable: false, issues: ['AI food analysis unavailable'] },
+      detected_foods: [],
+      notes: 'Could not analyze food photo right now. Please try again.'
+    });
   } catch (err) {
     console.error('Error analyzing food photo:', err);
     res.status(500).json({

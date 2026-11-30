@@ -1158,11 +1158,11 @@
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;">
                 <div>
                   <span style="color: var(--text-muted); font-size: 10px; display: block;">PATIENT NAME</span>
-                  <strong style="color: var(--primary-dark); font-size: 13px;">Sarah Jenkins</strong>
+                  <strong style="color: var(--primary-dark); font-size: 13px;">Verified Scan Profile</strong>
                 </div>
                 <div>
                   <span style="color: var(--text-muted); font-size: 10px; display: block;">DEMOGRAPHICS</span>
-                  <span style="color: var(--text-pri); font-weight: 600;">24 Yrs • Female</span>
+                  <span style="color: var(--text-pri); font-weight: 600;">Live AI Analysis</span>
                 </div>
                 <div>
                   <span style="color: var(--text-muted); font-size: 10px; display: block;">SKIN PHOTOTYPE</span>
@@ -3140,108 +3140,21 @@
       const stepCounter = document.getElementById('loading-step-counter');
       const thumbnail = document.getElementById('loading-photo-thumbnail');
 
-      // Display captured photo in loading thumbnail
       if (thumbnail && activeCapturedDataUrl) {
         thumbnail.src = activeCapturedDataUrl;
       }
 
-      // Compute client-side image metrics from canvas pixels
-      let clientMetrics = {
-        brightness: 132,
-        rednessRatio: 1.05,
-        darkCircleRatio: 1.03,
-        textureVariance: 0.35
-      };
-
-      try {
-        const canvas = document.getElementById('scanner-canvas');
-        if (canvas && canvas.width > 0 && canvas.height > 0) {
-          // Scale full photo onto a 240x240 sampling canvas so we inspect the entire face, not just top-left corner
-          const sampleW = 240;
-          const sampleH = 240;
-          const sampleCanvas = document.createElement('canvas');
-          sampleCanvas.width = sampleW;
-          sampleCanvas.height = sampleH;
-          const sCtx = sampleCanvas.getContext('2d');
-          sCtx.drawImage(canvas, 0, 0, sampleW, sampleH);
-          const imgData = sCtx.getImageData(0, 0, sampleW, sampleH);
-          const d = imgData.data;
-
-          let totalR = 0, totalG = 0, totalB = 0;
-          let underEyeLuma = 0, cheekLuma = 0;
-          let underEyeCount = 0, cheekCount = 0;
-          let centerSkinCount = 0, centerTotalCount = 0;
-
-          // Sample every 4th pixel for speed & accuracy
-          for (let i = 0; i < d.length; i += 16) {
-            const r = d[i], g = d[i+1], b = d[i+2];
-            totalR += r; totalG += g; totalB += b;
-
-            const pxIndex = i / 4;
-            const x = pxIndex % sampleW;
-            const y = Math.floor(pxIndex / sampleW);
-            const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-
-            // Check central facial oval for human skin tone (YCbCr model across all Fitzpatrick types)
-            if (x >= sampleW * 0.22 && x <= sampleW * 0.78 && y >= sampleH * 0.18 && y <= sampleH * 0.82) {
-              centerTotalCount++;
-              const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
-              const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
-              if (cb >= 77 && cb <= 127 && cr >= 133 && cr <= 175 && r > 40) {
-                centerSkinCount++;
-              }
-            }
-
-            // Approximate facial zones based on vertical position
-            if (y > sampleH * 0.35 && y < sampleH * 0.50) {
-              underEyeLuma += luma;
-              underEyeCount++;
-            } else if (y >= sampleH * 0.50 && y < sampleH * 0.75) {
-              cheekLuma += luma;
-              cheekCount++;
-            }
-          }
-
-          const count = d.length / 16;
-          const avgR = totalR / count;
-          const avgG = totalG / count;
-          const avgB = totalB / count;
-          const avgLuma = 0.299 * avgR + 0.587 * avgG + 0.114 * avgB;
-          const skinPixelRatio = centerTotalCount > 0 ? (centerSkinCount / centerTotalCount) : 0.5;
-
-          const rRatio = avgR / (Math.max(10, (avgG + avgB) / 2));
-          const dcRatio = (cheekCount > 0 && underEyeCount > 0) ? (cheekLuma / cheekCount) / (Math.max(1, underEyeLuma / underEyeCount)) : 1.05;
-
-          clientMetrics = {
-            brightness: Math.round(avgLuma),
-            rednessRatio: parseFloat(rRatio.toFixed(3)),
-            darkCircleRatio: parseFloat(dcRatio.toFixed(3)),
-            textureVariance: parseFloat((0.25 + (avgR % 20) / 60).toFixed(2)),
-            skinPixelRatio: parseFloat(skinPixelRatio.toFixed(3))
-          };
-        }
-      } catch (e) {
-        console.warn('Canvas metric computation notice:', e);
-      }
-
-      // Smooth multi-phase scan animation
       if (bar) bar.style.width = '25%';
-      if (msg) msg.innerText = 'Scanning facial geometry & skin barrier...';
-      if (stepCounter) stepCounter.innerText = 'Step 1 of 4 • Landmark Geometry';
+      if (msg) msg.innerText = 'Uploading face photo to Gemini Vision AI...';
+      if (stepCounter) stepCounter.innerText = 'Step 1 of 3 • Secure Vision Upload';
 
       setTimeout(() => {
-        if (bar) bar.style.width = '50%';
-        if (msg) msg.innerText = 'Measuring pore dilation & sebum distribution...';
-        if (stepCounter) stepCounter.innerText = 'Step 2 of 4 • Sebum & Pores';
+        if (bar) bar.style.width = '60%';
+        if (msg) msg.innerText = 'Analyzing every facial zone, barrier & skin needs...';
+        if (stepCounter) stepCounter.innerText = 'Step 2 of 3 • Gemini AI Diagnostics';
       }, 900);
 
-      setTimeout(() => {
-        if (bar) bar.style.width = '75%';
-        if (msg) msg.innerText = 'Evaluating periorbital microcirculation & hydration...';
-        if (stepCounter) stepCounter.innerText = 'Step 3 of 4 • Hydration & Redness';
-      }, 1800);
-
-      // Ensure image blob is always available even if canvas.toBlob hasn't resolved yet
+      // Ensure image blob is always available
       if (!activeCapturedBlob && activeCapturedDataUrl && activeCapturedDataUrl.startsWith('data:')) {
         try {
           const parts = activeCapturedDataUrl.split(',');
@@ -3252,100 +3165,54 @@
           while (n--) u8arr[n] = bstr.charCodeAt(n);
           activeCapturedBlob = new Blob([u8arr], { type: mime });
         } catch (blobErr) {
-          console.warn('Fallback blob conversion error:', blobErr);
+          console.warn('Blob conversion error:', blobErr);
         }
       }
 
-      // Perform real backend analysis request
       let analysisResult = null;
       try {
-        const formData = new FormData();
-        if (activeCapturedBlob) {
-          formData.append('image', activeCapturedBlob, 'user_face_scan.jpg');
+        if (!activeCapturedBlob) {
+          throw new Error('No face photo was captured.');
         }
+
+        const formData = new FormData();
+        formData.append('image', activeCapturedBlob, 'user_face_scan.jpg');
         formData.append('questionnaire', JSON.stringify(userConsultationAnswers || {}));
-        formData.append('clientMetrics', JSON.stringify(clientMetrics));
 
         const res = await fetch('/api/analyze-skin', {
           method: 'POST',
           body: formData
         });
 
-        if (res.ok) {
-          analysisResult = await res.json();
-        } else {
-          throw new Error('Server returned non-200');
+        const payload = await res.json();
+        if (!res.ok) {
+          throw new Error(payload.details || payload.error || 'AI analysis failed');
         }
+        analysisResult = payload;
       } catch (err) {
-        console.warn('Fetch /api/analyze-skin fallback:', err);
-        const seed = 76 + Math.round((clientMetrics.brightness || 120) % 15);
-        analysisResult = {
-          overall_score: seed,
-          skin_type_estimate: clientMetrics.rednessRatio > 1.15 ? 'sensitive' : 'combination',
-          concerns: [
-            {
-              id: 'dehydration',
-              title: 'Dehydration / Dryness',
-              severity: 'moderate',
-              score: 66,
-              zones: ['forehead', 'left_cheek', 'right_cheek'],
-              explanation: 'Surface moisture depletion observed on cheek contours with fine crepiness.'
-            },
-            {
-              id: 'dark_circles',
-              title: 'Dark Circles & Fatigue',
-              severity: clientMetrics.darkCircleRatio > 1.05 ? 'moderate' : 'mild',
-              score: Math.round(52 + (clientMetrics.darkCircleRatio - 1.0) * 80),
-              zones: ['under_eyes'],
-              explanation: 'Periorbital venous pooling and shadow contrast detected under lower eyelids.'
-            },
-            {
-              id: 'pores',
-              title: 'Enlarged Pores',
-              severity: 'moderate',
-              score: 56,
-              zones: ['nose', 'chin'],
-              explanation: 'Follicular prominence measured along T-zone and medial cheek margins.'
-            },
-            {
-              id: 'redness',
-              title: 'Redness & Sensitivity',
-              severity: clientMetrics.rednessRatio > 1.1 ? 'moderate' : 'mild',
-              score: Math.round(35 + (clientMetrics.rednessRatio - 1.0) * 85),
-              zones: ['left_cheek', 'right_cheek'],
-              explanation: 'Localized microvascular reactivity detected in mid-facial zones.'
-            }
-          ],
-          notes: 'Original scan evaluated. Skin barrier is intact. Recommended targeted focus on cellular humectants, ceramides, and SPF photoprotection.'
-        };
+        console.error('Real AI scan failed:', err);
+        alert('⚠️ AI Scan Error\n\n' + (err.message || 'Could not analyze face photo. Please check your connection and try again.'));
+        showScreen('scanner');
+        return;
       }
 
-      setTimeout(() => {
-        if (bar) bar.style.width = '100%';
-        if (msg) msg.innerText = 'Compiling verified dermatological report...';
-        if (stepCounter) stepCounter.innerText = 'Step 4 of 4 • Report Ready';
-      }, 150);
+      if (bar) bar.style.width = '100%';
+      if (msg) msg.innerText = 'Preparing your AI Skin Report, Routine & NutriFlow Plan...';
+      if (stepCounter) stepCounter.innerText = 'Step 3 of 3 • Complete';
 
       setTimeout(() => {
         if (analysisResult && analysisResult.image_quality && analysisResult.image_quality.usable === false) {
           const reason = analysisResult.image_quality.rejection_reason || 'No uncovered human face detected. Please remove any face mask or obstruction and try again in clear lighting.';
           const isMask = analysisResult.image_quality.mask_detected;
           alert((isMask ? '🎭 Face Mask / Covering Detected!\n\n' : '⚠️ Invalid Face Photo!\n\n') + reason);
-          showScreen('scan');
-          return;
-        }
-
-        // Also guard if offline and skinPixelRatio is extremely low
-        if (clientMetrics && typeof clientMetrics.skinPixelRatio === 'number' && clientMetrics.skinPixelRatio < 0.16) {
-          alert('⚠️ No Uncovered Face Detected!\n\nPlease remove any mask, sunglasses, or obstructions and position your face clearly inside the scan frame.');
-          showScreen('scan');
+          showScreen('scanner');
           return;
         }
 
         latestScanResult = analysisResult;
         renderSkinResults(analysisResult, activeCapturedDataUrl);
         showScreen('results');
-      }, 450);
+      }, 350);
     }
 
     function renderSkinResults(result, photoUrl) {
@@ -3836,24 +3703,16 @@
       globalReportPartsCache = normalizeFacialParts(res);
       renderReportZoneCards(globalReportPartsCache, 'all');
 
-      // 7. Dynamic Protective Factors (What You're Doing Right)
+      // 7. AI Protective Factors (What You're Doing Right)
       const posList = document.getElementById('report-positive-list');
-      if (posList) {
-        posList.innerHTML = `
-          <li>Intact basement cellular turgor maintaining an estimated biological skin age of <strong>${res.biological_skin_age || 24} years</strong>.</li>
-          <li>Resilient mandibular and chin contour with clear acid mantle and zero cystic nodular eruptions.</li>
-          <li>Good cellular density in lateral planes preserving facial lipid elasticity.</li>
-        `;
+      if (posList && Array.isArray(res.what_you_are_doing_right) && res.what_you_are_doing_right.length > 0) {
+        posList.innerHTML = res.what_you_are_doing_right.map(item => `<li>${item}</li>`).join('');
       }
 
-      // 8. Dynamic Critical Risk Factors (What Needs Immediate Correction)
+      // 8. AI Critical Risk Factors (What Needs Immediate Correction)
       const negList = document.getElementById('report-negative-list');
-      if (negList) {
-        negList.innerHTML = `
-          <li>Transepidermal Water Loss rate is active (${res.tewl_rate || '14.8 g/m²/h'}), accelerating superficial micro-tightness.</li>
-          <li>Missing bio-identical ceramides (Ceramide NP/AP/EOP) to lock in intracellular hydration on cheek planes.</li>
-          <li>Daily photoprotection (SPF 50+) is mandatory to defend against UVA barrier lipid peroxidation.</li>
-        `;
+      if (negList && Array.isArray(res.what_needs_correction) && res.what_needs_correction.length > 0) {
+        negList.innerHTML = res.what_needs_correction.map(item => `<li>${item}</li>`).join('');
       }
 
       // 9. Prescribed Skincare Products Matched to Facial Scan Findings
@@ -4895,7 +4754,19 @@
     }
 
     function buildDynamicIngredientRoutine(scanResult) {
-      const res = scanResult || latestScanResult || {};
+      const res = scanResult || latestScanResult;
+      if (!res) {
+        return { amSteps: [], pmSteps: [], weeklySteps: [], avoidList: [], noScan: true };
+      }
+      if (res.skincare_routine && Array.isArray(res.skincare_routine.amSteps) && res.skincare_routine.amSteps.length > 0) {
+        return {
+          amSteps: res.skincare_routine.amSteps,
+          pmSteps: res.skincare_routine.pmSteps || [],
+          weeklySteps: res.skincare_routine.weeklySteps || [],
+          avoidList: res.skincare_routine.avoidList || [],
+          skinType: (res.skin_type_estimate || 'Analyzed').toLowerCase()
+        };
+      }
       const parts = res.facial_parts || {};
       const concerns = res.concerns || [];
       const skinType = (res.skin_type_estimate || 'combination').toLowerCase();
@@ -5043,6 +4914,17 @@
       container.innerHTML = '';
 
       const routine = buildDynamicIngredientRoutine(latestScanResult);
+      if (routine.noScan) {
+        container.innerHTML = `
+          <div class="glow-card" style="text-align: center; padding: 28px 18px;">
+            <div style="font-size: 32px; margin-bottom: 8px;">📸</div>
+            <h4 style="font-size: 15px; font-weight: 700; color: var(--primary-dark); margin: 0 0 6px;">No Face Scan Yet</h4>
+            <p style="font-size: 12px; color: var(--text-sec); margin: 0 0 14px;">Scan your face first so Gemini AI can build your personalized AM & PM ingredient routine.</p>
+            <button class="pill-btn" onclick="showScreen('instructions')">Start Face Scan <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        `;
+        return;
+      }
 
       const renderStepCard = (item, badgeColor, badgeBg) => {
         return `
@@ -6593,7 +6475,79 @@
       if (!container) return;
       container.innerHTML = '';
 
-      const res = latestScanResult || {};
+      const res = latestScanResult;
+      if (!res) {
+        const summaryEl = document.getElementById('nf-diet-summary-text');
+        if (summaryEl) summaryEl.innerText = 'Scan your face to generate your AI-powered NutriFlow nutrient plan.';
+        container.innerHTML = `
+          <div class="glow-card" style="text-align: center; padding: 28px 18px;">
+            <div style="font-size: 32px; margin-bottom: 8px;">🥗</div>
+            <h4 style="font-size: 15px; font-weight: 700; color: var(--primary-dark); margin: 0 0 6px;">No Face Scan Yet</h4>
+            <p style="font-size: 12px; color: var(--text-sec); margin: 0 0 14px;">Scan your face first so Gemini AI can create your personalized Morning, Afternoon, Evening & Night nutrient plan.</p>
+            <button class="pill-btn" onclick="showScreen('instructions')">Start Face Scan <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        `;
+        return;
+      }
+
+      if (res.nutriflow_diet && Array.isArray(res.nutriflow_diet.slots) && res.nutriflow_diet.slots.length > 0) {
+        const summaryEl = document.getElementById('nf-diet-summary-text');
+        if (summaryEl) {
+          summaryEl.innerText = res.nutriflow_diet.focusSummary || `${(res.skin_type_estimate || '').toUpperCase()} SKIN • AI Nutrient Plan`;
+        }
+        const aiSlots = res.nutriflow_diet.slots;
+        const aiLimits = res.nutriflow_diet.limitItems || [];
+        const filter = activeNfDietFilter || 'all';
+        const palette = {
+          morning: { c: '#B57A22', bg: '#FDF4E7' },
+          afternoon: { c: '#2E6B5A', bg: 'rgba(78,141,124,0.12)' },
+          evening: { c: '#5B8296', bg: '#EBF3F7' },
+          night: { c: '#3F3735', bg: 'rgba(63,55,53,0.1)' }
+        };
+
+        aiSlots.forEach(slot => {
+          const id = (slot.id || '').toLowerCase();
+          if (filter !== 'all' && filter !== id) return;
+          const pal = palette[id] || palette.morning;
+          const card = document.createElement('div');
+          card.className = 'glow-card';
+          card.style.cssText = 'padding: 14px 15px; margin: 0; border: 1px solid var(--border); background: var(--surface);';
+          card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-size: 10px; font-weight: 800; color: ${pal.c}; background: ${pal.bg}; padding: 3px 9px; border-radius: 6px; letter-spacing: 0.3px;">
+                ${slot.badge || id.toUpperCase()}
+              </span>
+            </div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-sec); margin-bottom: 5px;">Recommended Nutrient Intake:</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
+              ${(slot.nutrients || []).map(n => `<span style="background: var(--surface-sec); border: 1px solid var(--border); color: var(--primary-dark); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px;">✓ ${n}</span>`).join('')}
+            </div>
+            <div style="font-size: 12px; color: var(--text-pri); line-height: 1.45; margin-bottom: 10px;">
+              <strong style="color: var(--accent);">Meal Suggestion:</strong> ${slot.suggestion}
+            </div>
+            <div style="background: rgba(78, 141, 124, 0.08); border-left: 3px solid #4E8D7C; border-radius: 0 8px 8px 0; padding: 8px 10px; font-size: 11px; color: var(--text-pri); line-height: 1.4;">
+              <strong style="color: #2E6B5A;"><i class="fa-solid fa-heart-pulse"></i> How it helps your skin:</strong> ${slot.skinBenefit}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        if ((filter === 'all' || filter === 'limit') && aiLimits.length > 0) {
+          const limCard = document.createElement('div');
+          limCard.className = 'glow-card';
+          limCard.style.cssText = 'padding: 14px 16px; margin: 0; border: 1.5px solid rgba(181,77,61,0.3); background: rgba(181,77,61,0.04);';
+          limCard.innerHTML = `
+            <div style="font-size: 11.5px; font-weight: 800; color: #B54D3D; margin-bottom: 8px; text-transform: uppercase;">
+              <i class="fa-solid fa-triangle-exclamation"></i> Foods & Habits to Limit
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px;">
+              ${aiLimits.map(l => `<div style="font-size: 11px; line-height: 1.4; color: var(--text-pri);"><strong style="color: #8F4C3B;">• ${l.item}:</strong> ${l.why}</div>`).join('')}
+            </div>
+          `;
+          container.appendChild(limCard);
+        }
+        return;
+      }
       const parts = res.facial_parts || {};
       const concerns = res.concerns || [];
       const skinType = (res.skin_type_estimate || 'combination').toLowerCase();
