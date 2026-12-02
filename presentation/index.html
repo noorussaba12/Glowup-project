@@ -228,8 +228,58 @@
     .gallery-item img { width: 100%; aspect-ratio: 9 / 17.5; object-fit: cover; border-radius: 16px; border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 12px 26px rgba(15,23,42,0.14); transition: transform 0.3s ease; }
     .gallery-item img:hover { transform: scale(1.06) translateY(-4px); }
 
+
+    /* Growth Engine Tabs & 3D Funnel */
+    .growth-tabs {
+      display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px;
+      background: rgba(255,255,255,0.9); border: 1px solid rgba(225,29,116,0.16);
+      box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin: 8px auto 14px;
+    }
+    .growth-tab-btn {
+      border: none; background: transparent; padding: 8px 18px; border-radius: 999px;
+      font-family: var(--font-body); font-size: 12.5px; font-weight: 700; color: var(--text-dark);
+      cursor: pointer; transition: all 0.25s ease;
+    }
+    .growth-tab-btn.active {
+      background: linear-gradient(90deg, #059669 0%, #2563eb 100%);
+      color: #fff; box-shadow: 0 6px 16px rgba(37,99,235,0.28);
+    }
+
+    .gtm-zigzag { display: flex; flex-direction: column; gap: 12px; position: relative; padding: 8px 12px; }
+    .gtm-row { display: flex; align-items: center; gap: 16px; }
+    .gtm-row.right { justify-content: flex-end; }
+    .gtm-row.left { justify-content: flex-start; }
+    .gtm-disc {
+      width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
+      background: #fff; border: 2px solid #e2e8f0;
+      box-shadow: 0 8px 0 #0f172a, 0 14px 24px rgba(15,23,42,0.16);
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      transition: transform 0.25s ease;
+    }
+    .gtm-disc:hover { transform: translateY(-3px); }
+    .gtm-step-card {
+      background: rgba(255,255,255,0.92); border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 14px; padding: 11px 16px; width: min(460px, 72%);
+      box-shadow: 0 10px 24px rgba(15,23,42,0.05);
+    }
+
+    .funnel-stage { display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
+    .funnel-row { display: grid; grid-template-columns: 74px 1fr 195px; align-items: center; gap: 16px; }
+    .funnel-step-lbl { font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: right; }
+    .funnel-trap {
+      margin: 0 auto; text-align: center; padding: 10px 22px; color: #fff;
+      clip-path: polygon(0 0, 100% 0, 93% 100%, 7% 100%);
+      box-shadow: 0 10px 24px rgba(37,99,235,0.18);
+      transition: transform 0.25s ease;
+    }
+    .funnel-trap:hover { transform: scale(1.03); }
+    .funnel-note-pill {
+      background: rgba(255,255,255,0.92); border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 999px; padding: 6px 12px; font-size: 11px; font-weight: 700; color: var(--text-dark);
+      box-shadow: 0 4px 12px rgba(15,23,42,0.04); white-space: nowrap;
+    }
     @media (max-width: 960px) {
-      .hero-grid, .grid-2, .grid-3, .grid-4, .flow-row, .gallery-grid { grid-template-columns: 1fr; }
+      .hero-grid, .grid-2, .grid-3, .grid-4, .flow-row, .gallery-grid, .funnel-row { grid-template-columns: 1fr; }
       .phone-3d-wrap { flex-wrap: wrap; }
     }
   </style>
@@ -247,7 +297,7 @@
     </div>
     <div class="nav-center" id="nav-dots"></div>
     <div class="nav-right">
-      <div class="slide-counter" id="slide-counter">01 / 18</div>
+      <div class="slide-counter" id="slide-counter">01 / 17</div>
       <button class="nav-btn" onclick="prevSlide()" title="Previous (Left Arrow)">←</button>
       <button class="nav-btn" onclick="nextSlide()" title="Next (Right Arrow)">→</button>
     </div>
@@ -745,43 +795,135 @@
         </div>
       </section>
 
-      <!-- SLIDE 13: GO-TO-MARKET STRATEGY -->
+      <!-- SLIDE 12: GROWTH ENGINE (GO-TO-MARKET + 3D CONVERSION FUNNEL) -->
       <section class="slide" id="slide-12">
         <div class="slide-inner">
-          <div class="anim-3d d1">
-            <div class="eyebrow blue">12 • Go-to-Market</div>
-            <h2>Entering the Market</h2>
-            <p class="lead" style="margin-bottom: 18px;">Focused rollout starting in Pakistan before expanding regionally.</p>
+          <div class="anim-3d d1" style="text-align: center;">
+            <div style="display: inline-flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; justify-content: center;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">12 • Growth Engine</span>
+              <span class="tag blue" style="margin: 0;">Market Entry Sequence + 3D Conversion Funnel</span>
+            </div>
+            <h2 style="margin-bottom: 4px;">Go-to-Market &amp; Marketing Strategy</h2>
+            <div class="growth-tabs">
+              <button class="growth-tab-btn active" id="gtab-btn-a" onclick="switchGrowthTab('a')">Section A • Go-to-Market Sequence</button>
+              <button class="growth-tab-btn" id="gtab-btn-b" onclick="switchGrowthTab('b')">Section B • Marketing Funnel</button>
+            </div>
           </div>
-          <div class="grid-3 anim-3d d2">
-            <div class="glass-card"><div class="icon-box">🇵🇰</div><h3>Phase 1: Pakistan Campus Launch</h3><p class="muted">Launch in major Pakistani cities (Lahore, Karachi, Islamabad) targeting university students &amp; young adults with free AI scans.</p></div>
-            <div class="glass-card"><div class="icon-box blue">🤝</div><h3>Phase 2: Wellness Partnerships</h3><p class="muted">Collaborate with skincare educators, nutritionists, and student wellness clubs for credible community demos.</p></div>
-            <div class="glass-card"><div class="icon-box">🌍</div><h3>Phase 3: Regional Expansion</h3><p class="muted">Scale into broader South Asian &amp; MENA markets with localized diet suggestions and regional affordability.</p></div>
-          </div>
-        </div>
-      </section>
 
-      <!-- SLIDE 14: MARKETING STRATEGY -->
-      <section class="slide" id="slide-13">
-        <div class="slide-inner">
-          <div class="anim-3d d1">
-            <div class="eyebrow">13 • Marketing Strategy</div>
-            <h2>Growth &amp; Retention Strategy</h2>
+          <!-- SECTION A: 4-Step Go-to-Market Sequence -->
+          <div id="growth-sec-a" class="glass-card anim-3d d2" style="padding: 16px 22px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <div>
+                <div style="font-size: 10px; font-weight: 800; color: var(--pink); text-transform: uppercase; letter-spacing: 0.8px;">SECTION A • MARKET ENTRY</div>
+                <div style="font-size: 16px; font-weight: 800; color: var(--text-dark);">Go-to-Market Sequence</div>
+              </div>
+              <span class="tag" style="margin: 0;">4-Step Path</span>
+            </div>
+
+            <div class="gtm-zigzag">
+              <div class="gtm-row left">
+                <div class="gtm-disc">🔍</div>
+                <div class="gtm-step-card">
+                  <div style="font-size: 11px; font-weight: 800; color: var(--pink);">01</div>
+                  <div style="font-size: 13.5px; font-weight: 800; color: var(--text-dark);">Pakistan Urban &amp; Campus Launch</div>
+                  <div class="muted" style="font-size: 11.5px;">Target 18.0M SAM: university students &amp; young adults (18–39) in Lahore, Karachi &amp; Islamabad.</div>
+                </div>
+              </div>
+
+              <div class="gtm-row right">
+                <div class="gtm-step-card" style="text-align: right;">
+                  <div style="font-size: 11px; font-weight: 800; color: var(--pink);">02</div>
+                  <div style="font-size: 13.5px; font-weight: 800; color: var(--text-dark);">Wellness &amp; Creator Partnerships</div>
+                  <div class="muted" style="font-size: 11.5px;">Partner with skincare educators &amp; nutritionists for unbiased ingredient &amp; NutriFlow demos.</div>
+                </div>
+                <div class="gtm-disc">🎯</div>
+              </div>
+
+              <div class="gtm-row left">
+                <div class="gtm-disc">📸</div>
+                <div class="gtm-step-card">
+                  <div style="font-size: 11px; font-weight: 800; color: var(--pink);">03</div>
+                  <div style="font-size: 13.5px; font-weight: 800; color: var(--text-dark);">Live AI Face Scan Demos</div>
+                  <div class="muted" style="font-size: 11.5px;">Campus &amp; social demos converting instant 5-zone skin reports into 3-day free trials.</div>
+                </div>
+              </div>
+
+              <div class="gtm-row right">
+                <div class="gtm-step-card" style="text-align: right;">
+                  <div style="font-size: 11px; font-weight: 800; color: var(--pink);">04</div>
+                  <div style="font-size: 13.5px; font-weight: 800; color: var(--text-dark);">Regional &amp; Tier Expansion</div>
+                  <div class="muted" style="font-size: 11.5px;">Scale across South Asia &amp; MENA with Pink/Blue gender themes &amp; PKR tier upgrades.</div>
+                </div>
+                <div class="gtm-disc">📊</div>
+              </div>
+            </div>
           </div>
-          <div class="grid-2 anim-3d d2" style="margin-top: 16px;">
-            <div class="glass-card"><h3>🎥 Educational Short-Form Content</h3><p class="muted">Short reels explaining "What your T-zone scan means" &amp; "Eat for your skin barrier" rather than pushing sponsored products.</p></div>
-            <div class="glass-card"><h3>🌸💎 Dual-Gender Campaigns</h3><p class="muted">Separate relatable creatives for women (glow, hydration, barrier) and men (oil control, simple 3-step care).</p></div>
-            <div class="glass-card"><h3>🔁 Viral Skin-Score Sharing</h3><p class="muted">Shareable clinical report summaries and friend referrals that unlock bonus AI scan credits.</p></div>
-            <div class="glass-card"><h3>📅 Daily Habit Retention</h3><p class="muted">Morning/evening routine check-ins and daily NutriFlow reminders keep users engaged long-term.</p></div>
+
+          <!-- SECTION B: 5-Stage Marketing & Customer Funnel -->
+          <div id="growth-sec-b" class="glass-card anim-3d d2" style="padding: 16px 22px; display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <div>
+                <div style="font-size: 10px; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.8px;">SECTION B • CONVERSION FUNNEL</div>
+                <div style="font-size: 16px; font-weight: 800; color: var(--text-dark);">Marketing &amp; Customer Funnel</div>
+              </div>
+              <span class="tag blue" style="margin: 0;">5-Stage Funnel</span>
+            </div>
+
+            <div class="funnel-stage">
+              <div class="funnel-row">
+                <div class="funnel-step-lbl">Step 1</div>
+                <div class="funnel-trap" style="width: 100%; background: linear-gradient(90deg, #fce7f3, #fbcfe8); color: #831843;">
+                  <div style="font-size: 13.5px; font-weight: 800;">Awareness</div>
+                  <div style="font-size: 11px; opacity: 0.88;">Dual Pink/Blue educational reels &amp; campus reach</div>
+                </div>
+                <div class="funnel-note-pill">• Social &amp; campus reach</div>
+              </div>
+
+              <div class="funnel-row">
+                <div class="funnel-step-lbl">Step 2</div>
+                <div class="funnel-trap" style="width: 86%; background: linear-gradient(90deg, #ede9fe, #ddd6fe); color: #4c1d95;">
+                  <div style="font-size: 13.5px; font-weight: 800;">Interest</div>
+                  <div style="font-size: 11px; opacity: 0.88;">Ingredient-cure guides &amp; NutriFlow skin tips</div>
+                </div>
+                <div class="funnel-note-pill">• Creator &amp; peer shares</div>
+              </div>
+
+              <div class="funnel-row">
+                <div class="funnel-step-lbl">Step 3</div>
+                <div class="funnel-trap" style="width: 72%; background: linear-gradient(90deg, #a855f7, #ec4899);">
+                  <div style="font-size: 13.5px; font-weight: 800;">3-Day Free Trial</div>
+                  <div style="font-size: 11px; opacity: 0.92;">Instant AI face scan + 5-zone clinical report</div>
+                </div>
+                <div class="funnel-note-pill">• Zero-friction first scan</div>
+              </div>
+
+              <div class="funnel-row">
+                <div class="funnel-step-lbl">Step 4</div>
+                <div class="funnel-trap" style="width: 58%; background: linear-gradient(90deg, #3b82f6, #6366f1);">
+                  <div style="font-size: 13.5px; font-weight: 800;">Paid Customer</div>
+                  <div style="font-size: 11px; opacity: 0.92;">PKR 350 / 600 / 1,000 monthly plans</div>
+                </div>
+                <div class="funnel-note-pill">• 10% conversion target</div>
+              </div>
+
+              <div class="funnel-row">
+                <div class="funnel-step-lbl">Step 5</div>
+                <div class="funnel-trap" style="width: 44%; background: linear-gradient(90deg, #1e3a8a, #312e81);">
+                  <div style="font-size: 13.5px; font-weight: 800;">Retention</div>
+                  <div style="font-size: 11px; opacity: 0.92;">Daily routines, NutriFlow &amp; progress tracking</div>
+                </div>
+                <div class="funnel-note-pill">• Long-term LTV &amp; referrals</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- SLIDE 15: BRANDING (COLORS & THEMES) -->
-      <section class="slide" id="slide-14">
+      <section class="slide" id="slide-13">
         <div class="slide-inner hero-grid">
           <div class="anim-3d d1">
-            <div class="eyebrow">14 • Branding &amp; Visual Identity</div>
+            <div class="eyebrow">13 • Branding &amp; Visual Identity</div>
             <h2>Colors, Themes &amp; Dual Experience</h2>
             <p class="lead" style="margin-bottom: 16px;">A cohesive luxury beauty-tech identity uniting clinical trust with personal warmth.</p>
             <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -804,10 +946,10 @@
       </section>
 
       <!-- SLIDE 16: EXECUTION ROADMAP (GANTT CHART) -->
-      <section class="slide" id="slide-15">
+      <section class="slide" id="slide-14">
         <div class="slide-inner">
           <div class="anim-3d d1">
-            <div class="eyebrow blue">15 • Execution Roadmap</div>
+            <div class="eyebrow blue">14 • Execution Roadmap</div>
             <h2>12-Month Execution Gantt Chart</h2>
           </div>
           <div class="glass-card anim-3d d2" style="margin-top: 16px;">
@@ -838,10 +980,10 @@
       </section>
 
       <!-- SLIDE 17: AI & TECHNICAL ARCHITECTURE (DARK CONTRAST SLIDE) -->
-      <section class="slide dark-slide" id="slide-16">
+      <section class="slide dark-slide" id="slide-15">
         <div class="slide-inner">
           <div class="anim-3d d1">
-            <div class="eyebrow" style="color: #f472b6; border-color: rgba(244,114,182,0.35);">16 • AI &amp; System Architecture</div>
+            <div class="eyebrow" style="color: #f472b6; border-color: rgba(244,114,182,0.35);">15 • AI &amp; System Architecture</div>
             <h2>Powered by Gemini Multimodal Vision AI</h2>
             <p class="lead" style="color: #cbd5e1; margin-bottom: 20px;">Real-time image validation, 5-zone facial analysis, and dynamic routine/diet synthesis with zero static formulas.</p>
           </div>
@@ -854,10 +996,10 @@
       </section>
 
       <!-- SLIDE 18: REAL APP SCREENS SHOWCASE -->
-      <section class="slide" id="slide-17">
+      <section class="slide" id="slide-16">
         <div class="slide-inner">
           <div class="anim-3d d1">
-            <div class="eyebrow">17 • Live Application Walkthrough</div>
+            <div class="eyebrow">16 • Live Application Walkthrough</div>
             <h2>Real Screens From Our GlowUp App</h2>
           </div>
           <div class="gallery-grid anim-3d d2" style="margin-top: 16px;">
@@ -871,10 +1013,10 @@
       </section>
 
       <!-- SLIDE 19: CLOSING SLIDE (DARK CONTRAST SLIDE) -->
-      <section class="slide dark-slide" id="slide-18">
+      <section class="slide dark-slide" id="slide-17">
         <div class="slide-inner" style="text-align: center;">
           <div class="anim-3d d1">
-            <div class="eyebrow" style="color: #f472b6; border-color: rgba(244,114,182,0.35);">18 • Thank You</div>
+            <div class="eyebrow" style="color: #f472b6; border-color: rgba(244,114,182,0.35);">17 • Thank You</div>
             <h1 style="font-size: clamp(38px, 5vw, 62px);"><span class="grad-text">GlowUp</span></h1>
             <p class="lead" style="color: #e2e8f0; margin: 0 auto 22px; font-size: 20px;">
               <strong>“Your Skin, Understood.”</strong><br />
@@ -892,7 +1034,7 @@
   </div>
 
   <script>
-    const totalSlides = 18;
+    const totalSlides = 17;
     let currentSlide = 0;
     const track = document.getElementById('deck-track');
     const slides = Array.from(document.querySelectorAll('.slide'));
@@ -914,6 +1056,25 @@
       document.querySelectorAll('.nav-dot').forEach((d, idx) => d.classList.toggle('active', idx === currentSlide));
       const num = String(currentSlide + 1).padStart(2, '0');
       counter.innerText = `${num} / ${totalSlides}`;
+    }
+
+    function switchGrowthTab(tab) {
+      const secA = document.getElementById('growth-sec-a');
+      const secB = document.getElementById('growth-sec-b');
+      const btnA = document.getElementById('gtab-btn-a');
+      const btnB = document.getElementById('gtab-btn-b');
+      if (!secA || !secB) return;
+      if (tab === 'a') {
+        secA.style.display = 'block';
+        secB.style.display = 'none';
+        if (btnA) btnA.classList.add('active');
+        if (btnB) btnB.classList.remove('active');
+      } else {
+        secA.style.display = 'none';
+        secB.style.display = 'block';
+        if (btnA) btnA.classList.remove('active');
+        if (btnB) btnB.classList.add('active');
+      }
     }
 
     function nextSlide() { goToSlide(currentSlide + 1); }
