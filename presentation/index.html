@@ -1011,18 +1011,148 @@
         </div>
       </section>
 
-      <!-- SLIDE 14: AI & TECHNICAL ARCHITECTURE (DARK CONTRAST SLIDE) -->
-      <section class="slide dark-slide" id="slide-14">
+      <!-- SLIDE 14: BREAK-EVEN ANALYSIS (PATH TO PROFITABILITY) -->
+      <section class="slide" id="slide-14">
         <div class="slide-inner">
-          <div class="anim-3d d1">
-            <div class="eyebrow" style="color: #f472b6; border-color: rgba(244,114,182,0.35);">14 • AI &amp; System Architecture</div>
-            <h2>Powered by Gemini Multimodal Vision AI</h2>
-            <p class="lead" style="color: #cbd5e1; margin-bottom: 20px;">Real-time image validation, 5-zone facial analysis, and dynamic routine/diet synthesis with zero static formulas.</p>
+          <div class="anim-3d d1" style="text-align: center;">
+            <div style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 4px;">
+              <span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted);">14 • Break-Even Analysis</span>
+              <span class="g12-badge g12-prog">Hypothetical 3-Year Projection (Unconfirmed Cost Assumptions)</span>
+            </div>
+            <h2 style="margin-bottom: 4px;">Path to Profitability</h2>
+            <p class="muted" style="max-width: 860px; margin: 0 auto 14px; font-size: 12px;">
+              3-year ramp toward Slide 07’s <strong>0.5% SAM target</strong> (90,000 users / 9,000 paid) using Slide 10–11 unit economics (<strong>Blended ARPU ₨ 592.5</strong>, <strong>Servicing ₨ 90</strong>, <strong>CAC ₨ 900</strong>).
+            </p>
           </div>
-          <div class="grid-3 anim-3d d2">
-            <div class="glass-card"><h3>📱 Client Layer</h3><p class="muted">Mobile &amp; Web UI with live camera capture, gallery upload, and Female Pink / Male Blue theme switching.</p></div>
-            <div class="glass-card"><h3>⚙️ Express.js API</h3><p class="muted">Node.js backend (<code>/api/analyze-skin</code>) handling secure multipart image uploads and structured JSON validation.</p></div>
-            <div class="glass-card"><h3>🧠 Gemini Vision AI</h3><p class="muted"><code>gemini-flash-latest</code> + fallback chain rejects masks/non-faces and outputs zone scores, routines &amp; NutriFlow plans.</p></div>
+
+          <div style="display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 16px; align-items: stretch;" class="anim-3d d2">
+            <!-- Left Column: Financial Table + 3 KPI Cards -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="glass-card" style="padding: 14px 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <span style="font-size: 10.5px; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.6px;">3-YEAR FINANCIAL PROJECTION (PKR MILLIONS)</span>
+                  <span style="font-size: 10px; color: var(--text-muted);">Not Actual Performance</span>
+                </div>
+                <table class="comp-table" style="font-size: 11px;">
+                  <thead>
+                    <tr>
+                      <th style="padding: 6px 8px;">LINE ITEM (HYPOTHETICAL)</th>
+                      <th style="padding: 6px 8px;">YEAR 1</th>
+                      <th style="padding: 6px 8px;">YEAR 2</th>
+                      <th style="padding: 6px 8px;">YEAR 3 (SOM)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td style="padding: 5px 8px;"><strong>Paying Subscribers (10% Paid)</strong></td><td style="padding: 5px 8px;">2,000</td><td style="padding: 5px 8px;">5,000</td><td style="padding: 5px 8px;">9,000</td></tr>
+                    <tr><td style="padding: 5px 8px; color: #047857; font-weight: 700;">Projected Revenue</td><td style="padding: 5px 8px; color: #047857; font-weight: 700;">PKR 14.22M</td><td style="padding: 5px 8px; color: #047857; font-weight: 700;">PKR 35.55M</td><td style="padding: 5px 8px; color: #047857; font-weight: 700;">PKR 63.99M</td></tr>
+                    <tr><td style="padding: 5px 8px;">Direct Servicing (PKR 90/mo)</td><td style="padding: 5px 8px;">PKR 2.16M</td><td style="padding: 5px 8px;">PKR 5.40M</td><td style="padding: 5px 8px;">PKR 9.72M</td></tr>
+                    <tr><td style="padding: 5px 8px;">Acq. Spend (CAC PKR 900)</td><td style="padding: 5px 8px;">PKR 1.80M</td><td style="padding: 5px 8px;">PKR 2.70M</td><td style="padding: 5px 8px;">PKR 3.60M</td></tr>
+                    <tr><td style="padding: 5px 8px; color: #b45309;">Fixed OpEx (Unconfirmed*)</td><td style="padding: 5px 8px;">PKR 12.00M</td><td style="padding: 5px 8px;">PKR 16.00M</td><td style="padding: 5px 8px;">PKR 22.00M</td></tr>
+                    <tr><td style="padding: 5px 8px;"><strong>Total Costs</strong></td><td style="padding: 5px 8px;"><strong>PKR 15.96M</strong></td><td style="padding: 5px 8px;"><strong>PKR 24.10M</strong></td><td style="padding: 5px 8px;"><strong>PKR 35.32M</strong></td></tr>
+                    <tr class="glow-row"><td style="padding: 6px 8px;"><strong>Est. Net Profit / (Loss)</strong></td><td style="padding: 6px 8px; color: #dc2626;"><strong>−PKR 1.74M</strong></td><td style="padding: 6px 8px; color: #047857;"><strong>+PKR 11.45M</strong></td><td style="padding: 6px 8px; color: #047857;"><strong>+PKR 28.67M</strong></td></tr>
+                  </tbody>
+                </table>
+                <div class="muted" style="font-size: 9.5px; margin-top: 6px; line-height: 1.35;">
+                  <strong>Formulas:</strong> Revenue = Paid × ₨ 592.5 × 12 • Servicing = Paid × ₨ 90 × 12 • Net = Revenue − Total Costs. *Fixed OpEx (team, cloud, ops) is an unconfirmed model assumption.
+                </div>
+              </div>
+
+              <!-- 3 Bottom Break-Even KPI Cards -->
+              <div class="grid-3" style="gap: 10px;">
+                <div class="glass-card" style="padding: 10px 12px;">
+                  <div style="font-size: 9.5px; font-weight: 800; color: var(--blue); text-transform: uppercase;">BREAK-EVEN POINT</div>
+                  <div style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin: 3px 0;">~2,250 users</div>
+                  <div class="muted" style="font-size: 9.5px;">₨ 1.0M/mo OpEx + CAC ÷ ₨ 502.5 GP</div>
+                </div>
+                <div class="glass-card" style="padding: 10px 12px;">
+                  <div style="font-size: 9.5px; font-weight: 800; color: #059669; text-transform: uppercase;">BREAK-EVEN REVENUE</div>
+                  <div style="font-size: 18px; font-weight: 800; color: #047857; margin: 3px 0;">PKR 1.33M/mo</div>
+                  <div class="muted" style="font-size: 9.5px;">PKR 15.96M/yr annualized</div>
+                </div>
+                <div class="glass-card" style="padding: 10px 12px;">
+                  <div style="font-size: 9.5px; font-weight: 800; color: #b45309; text-transform: uppercase;">EST. TIME TO BREAK EVEN</div>
+                  <div style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin: 3px 0;">~Month 13–14</div>
+                  <div class="muted" style="font-size: 9.5px;">Early Year 2 (Hypothetical)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Revenue vs. Total Costs Chart -->
+            <div class="glass-card" style="padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                  <div>
+                    <div style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">3-YEAR REVENUE &amp; PROFITABILITY</div>
+                    <h3 style="font-size: 16px; margin: 2px 0 8px;">3-Year Revenue vs. Total Costs</h3>
+                  </div>
+                  <span style="background: rgba(16,185,129,0.14); color: #047857; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;">3-Yr Net: +PKR 38.38M</span>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; font-size: 10.5px; font-weight: 700; margin-bottom: 10px;">
+                  <span style="color: var(--blue);">● Revenue (PKR)</span>
+                  <span style="color: var(--text-muted);">● Total Costs (PKR)</span>
+                  <span style="color: #059669;">● Break-Even (~Mo 13–14)</span>
+                </div>
+              </div>
+
+              <!-- Dual Bar Chart -->
+              <div style="position: relative; padding: 14px 12px 0; border-bottom: 2px solid rgba(15,23,42,0.12); display: flex; justify-content: space-around; align-items: flex-end; height: 210px;">
+                <div style="position: absolute; top: 34%; left: 16%; background: rgba(16,185,129,0.14); border: 1px solid #10b981; color: #047857; font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;">
+                  Break-Even (~Mo 13–14)
+                </div>
+
+                <!-- Year 1 -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                  <div style="display: flex; align-items: flex-end; gap: 5px;">
+                    <div style="text-align: center;">
+                      <div style="font-size: 9.5px; font-weight: 800; color: var(--blue);">14.2M</div>
+                      <div style="width: 30px; height: 42px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #38bdf8, #2563eb);"></div>
+                    </div>
+                    <div style="text-align: center;">
+                      <div style="font-size: 9.5px; font-weight: 700; color: var(--text-muted);">16.0M</div>
+                      <div style="width: 30px; height: 48px; border-radius: 8px 8px 0 0; background: #cbd5e1;"></div>
+                    </div>
+                  </div>
+                  <div style="font-size: 11px; font-weight: 800;">Year 1</div>
+                  <div style="font-size: 9.5px; font-weight: 700; color: #dc2626;">Net: −1.74M</div>
+                </div>
+
+                <!-- Year 2 -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                  <div style="display: flex; align-items: flex-end; gap: 5px;">
+                    <div style="text-align: center;">
+                      <div style="font-size: 9.5px; font-weight: 800; color: var(--blue);">35.6M</div>
+                      <div style="width: 30px; height: 102px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #38bdf8, #2563eb);"></div>
+                    </div>
+                    <div style="text-align: center;">
+                      <div style="font-size: 9.5px; font-weight: 700; color: var(--text-muted);">24.1M</div>
+                      <div style="width: 30px; height: 70px; border-radius: 8px 8px 0 0; background: #cbd5e1;"></div>
+                    </div>
+                  </div>
+                  <div style="font-size: 11px; font-weight: 800;">Year 2</div>
+                  <div style="font-size: 9.5px; font-weight: 700; color: #047857;">Net: +11.45M</div>
+                </div>
+
+                <!-- Year 3 -->
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                  <div style="display: flex; align-items: flex-end; gap: 5px;">
+                    <div style="text-align: center;">
+                      <div style="font-size: 9.5px; font-weight: 800; color: var(--blue);">64.0M</div>
+                      <div style="width: 30px; height: 168px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #38bdf8, #2563eb);"></div>
+                    </div>
+                    <div style="text-align: center;">
+                      <div style="font-size: 9.5px; font-weight: 700; color: var(--text-muted);">35.3M</div>
+                      <div style="width: 30px; height: 96px; border-radius: 8px 8px 0 0; background: #cbd5e1;"></div>
+                    </div>
+                  </div>
+                  <div style="font-size: 11px; font-weight: 800;">Year 3</div>
+                  <div style="font-size: 9.5px; font-weight: 700; color: #047857;">Net: +28.67M</div>
+                </div>
+              </div>
+
+              <div style="background: rgba(16,185,129,0.08); border-radius: 10px; padding: 9px 12px; font-size: 11px; color: var(--text-body); margin-top: 10px; line-height: 1.4;">
+                <strong>3-Year Gain:</strong> Breaks even at ~Month 13–14 (~2,250 paid users, ₨ 1.33M/mo); cumulative 3-year net profit reaches <strong>+PKR 38.38M</strong> (Year 3 revenue 63.99M vs. cost 35.32M).
+              </div>
+            </div>
           </div>
         </div>
       </section>
