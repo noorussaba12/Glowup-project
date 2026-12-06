@@ -518,6 +518,73 @@
     #slide-3.active .flow-node:nth-child(5) { animation-delay: 0.60s; }
     #slide-3.active .flow-node:nth-child(6) { animation-delay: 0.68s; }
 
+    /* ============================================================
+       SLIDE 04: SEQUENTIAL 3D TEXT-FIRST -> PHONE 1 -> 2 -> 3 -> 4
+       ============================================================ */
+    .s4-stage { perspective: 1500px; transform-style: preserve-3d; }
+    .s4-text-stage { transform-style: preserve-3d; }
+    .s4-phones-stage {
+      perspective: 1600px; transform-style: preserve-3d;
+      display: flex; justify-content: center; align-items: flex-start; gap: 22px; margin-top: 10px;
+    }
+    .s4-phone-card {
+      opacity: 0; transform-style: preserve-3d;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .s4-phone-card .phone-frame {
+      width: 205px;
+      transform: rotateY(-8deg) rotateX(4deg);
+      animation: none;
+      box-shadow: 0 26px 56px -14px rgba(15, 23, 42, 0.32), 0 0 0 2px rgba(255,255,255,0.28) inset;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .s4-phone-card:hover .phone-frame {
+      transform: translate3d(0, -14px, 42px) rotateY(0deg) rotateX(0deg) scale(1.06);
+      box-shadow: 0 36px 70px -12px rgba(225, 29, 116, 0.28), 0 14px 30px -6px rgba(37, 99, 235, 0.22);
+    }
+    .s4-step-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(225, 29, 116, 0.18);
+      color: var(--text-dark); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+    .s4-step-dot {
+      width: 18px; height: 18px; border-radius: 50%; color: #fff; font-size: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #f472b6, #2563eb);
+    }
+
+    @keyframes s4TextEnter3D {
+      0% { opacity: 0; transform: translate3d(0, 32px, -90px) rotateX(18deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+    }
+    @keyframes s4PhoneEnter3D {
+      0% { opacity: 0; transform: translate3d(0, 70px, -180px) rotateY(-32deg) rotateX(16deg) scale(0.75); }
+      65% { opacity: 1; transform: translate3d(0, -8px, 24px) rotateY(4deg) rotateX(-2deg) scale(1.03); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }
+    }
+    @keyframes s4PhoneFloat3D {
+      0% { transform: translate3d(0, 0px, 0) rotateY(-7deg) rotateX(3deg); }
+      100% { transform: translate3d(0, -10px, 14px) rotateY(4deg) rotateX(-2deg); }
+    }
+
+    /* Step 1: Writing opens first */
+    #slide-4.active .s4-text-stage .s4-t1 { animation: s4TextEnter3D 0.6s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-4.active .s4-text-stage .s4-t2 { animation: s4TextEnter3D 0.65s 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-4.active .s4-text-stage .s4-t3 { animation: s4TextEnter3D 0.65s 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Step 2 -> 5: Pic 1, then Pic 2, then Pic 3, then Pic 4 */
+    #slide-4.active .s4-p1 { animation: s4PhoneEnter3D 0.75s 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-4.active .s4-p2 { animation: s4PhoneEnter3D 0.75s 1.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-4.active .s4-p3 { animation: s4PhoneEnter3D 0.75s 1.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-4.active .s4-p4 { animation: s4PhoneEnter3D 0.75s 2.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Continuous 3D float after each phone lands */
+    #slide-4.active .s4-p1 .phone-frame { animation: s4PhoneFloat3D 4.2s 1.6s ease-in-out infinite alternate; }
+    #slide-4.active .s4-p2 .phone-frame { animation: s4PhoneFloat3D 4.2s 2.1s ease-in-out infinite alternate; }
+    #slide-4.active .s4-p3 .phone-frame { animation: s4PhoneFloat3D 4.2s 2.6s ease-in-out infinite alternate; }
+    #slide-4.active .s4-p4 .phone-frame { animation: s4PhoneFloat3D 4.2s 3.1s ease-in-out infinite alternate; }
+
     /* 3D Keyframe Animations triggered on .slide.active */
     @keyframes chevIn3DLeft {
       0% { opacity: 0; transform: translate3d(50px, 0, -90px) rotateY(-38deg) scaleX(0.8); }
@@ -804,32 +871,32 @@
         </div>
       </section>
 
-      <!-- SLIDE 04: PRODUCT OVERVIEW -->
+      <!-- SLIDE 04: PRODUCT OVERVIEW (SEQUENTIAL 3D: TEXT -> PIC 1 -> PIC 2 -> PIC 3 -> PIC 4) -->
       <section class="slide" id="slide-4">
-        <div class="slide-inner">
-          <div class="anim-3d d1">
-            <div class="eyebrow">04 • Product Overview</div>
-            <h2>Meet GlowUp</h2>
-            <p class="lead" style="margin-bottom: 20px;">
+        <div class="slide-inner s4-stage">
+          <div class="s4-text-stage">
+            <div class="eyebrow s4-t1">04 • Product Overview</div>
+            <h2 class="s4-t2">Meet <span class="grad-text">GlowUp</span></h2>
+            <p class="lead s4-t3" style="margin-bottom: 18px;">
               GlowUp is an AI-powered mobile application that helps users understand their skin through personalized analysis and provides skincare and nutrition guidance according to their individual needs.
             </p>
           </div>
-          <div class="phone-3d-wrap anim-3d d2">
-            <div>
-              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_home_female.png" alt="Dashboard" /></div></div>
-              <div class="phone-caption">Personalized Dashboard</div>
+          <div class="s4-phones-stage">
+            <div class="s4-phone-card s4-p1">
+              <div class="phone-frame"><div class="phone-screen"><img src="screenshots/screen_home_female.png" alt="Dashboard" /></div></div>
+              <div class="s4-step-pill"><span class="s4-step-dot">1</span> Personalized Dashboard</div>
             </div>
-            <div>
-              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_scan_captured.png" alt="Face Scan" /></div></div>
-              <div class="phone-caption">AI Face Capture</div>
+            <div class="s4-phone-card s4-p2">
+              <div class="phone-frame"><div class="phone-screen"><img src="screenshots/screen_scan_captured.png" alt="Face Scan" /></div></div>
+              <div class="s4-step-pill"><span class="s4-step-dot">2</span> AI Face Capture</div>
             </div>
-            <div>
-              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_report.png" alt="Clinical Report" /></div></div>
-              <div class="phone-caption">Clinical Skin Report</div>
+            <div class="s4-phone-card s4-p3">
+              <div class="phone-frame"><div class="phone-screen"><img src="screenshots/screen_report.png" alt="Clinical Report" /></div></div>
+              <div class="s4-step-pill"><span class="s4-step-dot">3</span> Clinical Skin Report</div>
             </div>
-            <div>
-              <div class="phone-frame flat"><div class="phone-screen"><img src="screenshots/screen_routine.png" alt="Routine" /></div></div>
-              <div class="phone-caption">AM/PM Ingredient Routine</div>
+            <div class="s4-phone-card s4-p4">
+              <div class="phone-frame"><div class="phone-screen"><img src="screenshots/screen_routine.png" alt="Routine" /></div></div>
+              <div class="s4-step-pill"><span class="s4-step-dot">4</span> AM/PM Ingredient Routine</div>
             </div>
           </div>
         </div>
