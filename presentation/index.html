@@ -810,6 +810,94 @@
     #slide-6.active .s6-r4 { animation-delay: 0.48s; }
     #slide-6.active .s6-r5 { animation-delay: 0.60s; }
 
+    /* ============================================================
+       SLIDE 07: OVERLAPPING 3D VENN BUBBLES (TAM / SAM / SOM)
+       ============================================================ */
+    .s7-venn-stage {
+      position: relative; width: 620px; height: 460px; margin: -6px auto 0;
+      perspective: 1400px; transform-style: preserve-3d;
+    }
+    .s7-bubble {
+      position: absolute; border-radius: 50%;
+      display: flex; flex-direction: column; justify-content: center;
+      color: #fff; padding: 26px 32px;
+      box-shadow: 0 22px 46px -12px rgba(15, 23, 42, 0.22), inset 0 6px 18px rgba(255,255,255,0.38);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+      transform-style: preserve-3d; cursor: default; opacity: 0;
+    }
+    .s7-bubble:hover {
+      transform: translate3d(0, -8px, 36px) scale(1.05);
+      z-index: 15 !important;
+      box-shadow: 0 30px 60px -10px rgba(225, 29, 116, 0.28);
+    }
+    .s7-b1 {
+      width: 295px; height: 295px; left: 52px; top: 4px; z-index: 2;
+      background: radial-gradient(circle at 28% 25%, rgba(249, 168, 212, 0.94), rgba(225, 29, 116, 0.84));
+    }
+    .s7-b2 {
+      width: 268px; height: 268px; right: 42px; top: 96px; z-index: 3;
+      background: radial-gradient(circle at 28% 25%, rgba(147, 197, 253, 0.94), rgba(37, 99, 235, 0.84));
+      padding-left: 52px;
+    }
+    .s7-b3 {
+      width: 238px; height: 238px; left: 175px; bottom: 14px; z-index: 4;
+      background: radial-gradient(circle at 28% 25%, rgba(196, 181, 253, 0.94), rgba(124, 58, 237, 0.86));
+      padding-top: 34px;
+    }
+    .s7-b-title {
+      font-family: var(--font-head); font-size: 16px; font-weight: 800; letter-spacing: 0.5px;
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+    .s7-b-line { width: 32px; height: 2px; background: rgba(255,255,255,0.85); margin-bottom: 7px; border-radius: 2px; }
+    .s7-b-num { font-family: var(--font-head); font-size: 23px; font-weight: 800; line-height: 1.1; margin-bottom: 5px; }
+    .s7-b-desc { font-size: 10.8px; line-height: 1.38; opacity: 0.95; }
+
+    /* Overlap Intersection Icons */
+    .s7-overlap-icon {
+      position: absolute; z-index: 6; pointer-events: none;
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 20px; font-weight: 800;
+      background: rgba(255, 255, 255, 0.22); backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+      opacity: 0;
+    }
+
+    /* 2 Small Accent Floating Spheres + Floor Shadow */
+    .s7-accent-orb {
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 1; opacity: 0;
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.18), inset 0 4px 10px rgba(255,255,255,0.45);
+    }
+    .s7-orb-tr {
+      width: 68px; height: 68px; right: 98px; top: 14px;
+      background: radial-gradient(circle at 30% 30%, #bfdbfe, #3b82f6);
+      animation: s7OrbFloat 4.2s ease-in-out infinite alternate;
+    }
+    .s7-orb-bl {
+      width: 78px; height: 78px; left: 42px; bottom: 72px;
+      background: radial-gradient(circle at 30% 30%, #fbcfe8, #ec4899);
+      animation: s7OrbFloat 4.8s 0.6s ease-in-out infinite alternate;
+    }
+    .s7-floor-shadow {
+      width: 420px; height: 10px; margin: 2px auto 8px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.18) 0%, transparent 72%);
+    }
+
+    @keyframes s7BubbleIn3D {
+      0% { opacity: 0; transform: translate3d(0, 34px, -120px) rotateY(-20deg) scale(0.68); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); }
+    }
+    @keyframes s7OrbFloat {
+      0% { opacity: 0.92; transform: translate3d(0, 0px, 12px) scale(1); }
+      100% { opacity: 0.98; transform: translate3d(0, -10px, 24px) scale(1.06); }
+    }
+    #slide-7.active .s7-b1 { animation: s7BubbleIn3D 0.7s 0.10s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-7.active .s7-b2 { animation: s7BubbleIn3D 0.7s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-7.active .s7-b3 { animation: s7BubbleIn3D 0.7s 0.46s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-7.active .s7-overlap-icon { animation: s7BubbleIn3D 0.55s 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-7.active .s7-accent-orb { opacity: 0.92; }
+
     /* 3D Keyframe Animations triggered on .slide.active */
     @keyframes chevIn3DLeft {
       0% { opacity: 0; transform: translate3d(50px, 0, -90px) rotateY(-38deg) scaleX(0.8); }
@@ -1349,85 +1437,67 @@
         </div>
       </section>
 
-      <!-- SLIDE 07: MARKET SIZE & OPPORTUNITY (TAM / SAM / SOM + 0.5% REVENUE MATH) -->
+      <!-- SLIDE 07: MARKET SIZE & OPPORTUNITY (3D OVERLAPPING VENN BUBBLES) -->
       <section class="slide" id="slide-7">
         <div class="slide-inner">
-          <div class="anim-3d d1">
-            <div class="eyebrow">07 • Market Opportunity &amp; Revenue Sizing</div>
-            <h2>Pakistan Market Size: TAM, SAM &amp; SOM (0.5% Adoption)</h2>
-            <p class="muted" style="max-width: 920px; margin-bottom: 16px;">
-              Demographic context derived from <strong>Pakistan’s 2023 Census (~241.5M population)</strong> &amp; urban smartphone adoption—showing realistic PKR revenue calculations (illustrative projections, not existing sales).
+          <div class="anim-3d d1" style="text-align: center; margin-bottom: 4px;">
+            <div class="eyebrow" style="margin-bottom: 5px;">07 • Market Opportunity &amp; Revenue Sizing</div>
+            <h2 style="margin-bottom: 2px;">Pakistan Market Size: <span class="grad-text">TAM, SAM &amp; SOM</span> (0.5% Adoption)</h2>
+            <p class="muted" style="max-width: 820px; margin: 0 auto 4px; font-size: 12px;">
+              Derived from <strong>Pakistan’s 2023 Census (~241.5M population)</strong> &amp; urban smartphone adoption (illustrative PKR projections).
             </p>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1.38fr 0.92fr; gap: 18px; align-items: stretch;" class="anim-3d d2">
-            <!-- Left Column: TAM & SAM Stacked Wide Cards -->
-            <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="s7-venn-stage">
+            <!-- 2 Small Floating Accent Spheres -->
+            <div class="s7-accent-orb s7-orb-tr"></div>
+            <div class="s7-accent-orb s7-orb-bl"></div>
 
-              <!-- TAM Card -->
-              <div class="glass-card" style="padding: 18px 20px; border-left: 4.5px solid var(--pink); display: grid; grid-template-columns: 0.92fr 1.25fr; gap: 16px; align-items: center;">
-                <div>
-                  <span class="tag" style="margin-top: 0; margin-bottom: 8px; font-size: 10px;">TAM • TOTAL ADDRESSABLE MARKET</span>
-                  <div style="font-size: 15px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px;">🌍 Connected Adults (15–44)</div>
-                  <div style="font-size: 28px; font-weight: 800; color: var(--pink); line-height: 1.1;">~88.5 Million</div>
-                  <div class="muted" style="font-size: 11px; margin-top: 4px;">Pakistan Youth &amp; Adult Population • 2023 Census</div>
-                </div>
-                <div>
-                  <div style="background: rgba(225, 29, 116, 0.08); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700; color: #9d174d; margin-bottom: 8px; line-height: 1.35;">
-                    “Every Pakistani adult managing skin health, acne, hydration, or daily nutrition.”
-                  </div>
-                  <div class="muted" style="font-size: 11.5px; line-height: 1.55;">
-                    <div><strong style="color: #059669;">✓</strong> <strong>Calculation:</strong> 88.5M × ₨ 600/mo × 12 mo</div>
-                    <div><strong style="color: #059669;">✓</strong> <strong>Theoretical TAM Ceiling:</strong> <strong>₨ 637.2 Billion / yr</strong></div>
-                  </div>
-                </div>
+            <!-- Bubble 01: TAM (Top-Left, Largest) -->
+            <div class="s7-bubble s7-b1">
+              <div class="s7-b-title">01 • TAM</div>
+              <div class="s7-b-line"></div>
+              <div class="s7-b-num">~88.5 Million</div>
+              <div class="s7-b-desc">
+                <strong>Connected Adults (15–44)</strong><br/>
+                2023 Census youth &amp; adults.<br/>
+                88.5M × ₨ 600/mo × 12 mo<br/>
+                <strong>Ceiling: ₨ 637.2B / yr</strong>
               </div>
-
-              <!-- SAM Card -->
-              <div class="glass-card" style="padding: 18px 20px; border-left: 4.5px solid #059669; display: grid; grid-template-columns: 0.92fr 1.25fr; gap: 16px; align-items: center;">
-                <div>
-                  <span class="tag" style="margin-top: 0; margin-bottom: 8px; font-size: 10px; background: rgba(5,150,105,0.12); color: #047857;">SAM • SERVICEABLE AVAILABLE MARKET</span>
-                  <div style="font-size: 15px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px;">📱 Urban Skincare &amp; Wellness</div>
-                  <div style="font-size: 28px; font-weight: 800; color: #047857; line-height: 1.1;">~18.0 Million</div>
-                  <div class="muted" style="font-size: 11px; margin-top: 4px;">~20.3% of TAM • Urban Smartphone Users (18–39)</div>
-                </div>
-                <div>
-                  <div style="background: rgba(5, 150, 105, 0.09); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700; color: #065f46; margin-bottom: 8px; line-height: 1.35;">
-                    “Urban women &amp; men actively seeking AI skin routines &amp; daily diet guidance.”
-                  </div>
-                  <div class="muted" style="font-size: 11.5px; line-height: 1.55;">
-                    <div><strong style="color: #059669;">✓</strong> <strong>Calculation:</strong> 18.0M × ₨ 600/mo × 12 mo</div>
-                    <div><strong style="color: #059669;">✓</strong> <strong>Serviceable SAM Value:</strong> <strong>₨ 129.6 Billion / yr</strong></div>
-                  </div>
-                </div>
-              </div>
-
             </div>
 
-            <!-- Right Column: SOM Card (0.5% Adoption + Full Revenue Calculation) -->
-            <div class="glass-card" style="padding: 20px 22px; border-top: 4.5px solid var(--blue); display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <span class="tag blue" style="margin-top: 0; margin-bottom: 8px; font-size: 10px;">SOM • 0.5% REALISTIC ADOPTION</span>
-                <div style="font-size: 16px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px;">🎯 Obtainable Market &amp; Revenue</div>
+            <!-- Overlap Icon 1 (TAM x SAM) -->
+            <div class="s7-overlap-icon" style="left: 296px; top: 152px;">💡</div>
 
-                <div style="background: rgba(37, 99, 235, 0.10); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;">
-                  <div style="font-size: 28px; font-weight: 800; color: var(--blue); line-height: 1.1;">90,000 Users</div>
-                  <div style="font-size: 11.5px; font-weight: 700; color: var(--text-dark); margin-top: 4px;">0.5% of SAM (18,000,000 × 0.005 = 90,000)</div>
-                </div>
-
-                <div style="background: rgba(37, 99, 235, 0.06); border: 1px solid rgba(37,99,235,0.18); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700; color: #1e40af; margin-bottom: 12px; line-height: 1.4;">
-                  Projected SOM Revenue: <strong>₨ 5.4M / month</strong> → <strong>₨ 64.8 Million PKR / year</strong>
-                </div>
+            <!-- Bubble 02: SAM (Middle-Right) -->
+            <div class="s7-bubble s7-b2">
+              <div class="s7-b-title">02 • SAM</div>
+              <div class="s7-b-line"></div>
+              <div class="s7-b-num">~18.0 Million</div>
+              <div class="s7-b-desc">
+                <strong>Urban Smartphone (18–39)</strong><br/>
+                ~20.3% of TAM seeking AI skin &amp; diet guidance.<br/>
+                <strong>Value: ₨ 129.6B / yr</strong>
               </div>
+            </div>
 
-              <div class="muted" style="font-size: 11.5px; line-height: 1.65;">
-                <div><strong style="color: #059669;">✓</strong> <strong>Free Users (90%):</strong> 81,000 users × ₨ 0 = ₨ 0</div>
-                <div><strong style="color: #059669;">✓</strong> <strong>Paid Subscribers (10%):</strong> 9,000 paying users</div>
-                <div><strong style="color: #059669;">✓</strong> <strong>Monthly Revenue:</strong> 9,000 × ₨ 600 = <strong>₨ 5.4M PKR</strong></div>
-                <div><strong style="color: #059669;">✓</strong> <strong>Annual Revenue:</strong> ₨ 5.4M × 12 = <strong>₨ 64.8M PKR</strong></div>
+            <!-- Overlap Icon 2 (SAM x SOM) -->
+            <div class="s7-overlap-icon" style="left: 332px; top: 278px; font-size: 16px;">₨</div>
+
+            <!-- Bubble 03: SOM (Bottom-Center) -->
+            <div class="s7-bubble s7-b3">
+              <div class="s7-b-title">03 • SOM (0.5%)</div>
+              <div class="s7-b-line"></div>
+              <div class="s7-b-num">90,000 Users</div>
+              <div class="s7-b-desc">
+                81k Free + 9k Paid (10%)<br/>
+                9,000 × ₨ 600 = <strong>₨ 5.4M/mo</strong><br/>
+                <strong>Annual: ₨ 64.8M PKR</strong>
               </div>
             </div>
           </div>
+
+          <div class="s7-floor-shadow"></div>
         </div>
       </section>
 
