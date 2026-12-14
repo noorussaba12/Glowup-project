@@ -898,6 +898,78 @@
     #slide-7.active .s7-overlap-icon { animation: s7BubbleIn3D 0.55s 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; }
     #slide-7.active .s7-accent-orb { opacity: 0.92; }
 
+    /* ============================================================
+       SLIDE 08: 5 RECESSED 3D RINGS (TARGET AUDIENCE REFERENCE)
+       ============================================================ */
+    .s8-rings-stage {
+      position: relative; width: 780px; height: 475px; margin: -6px auto 0;
+      perspective: 1400px; transform-style: preserve-3d;
+    }
+    .s8-ring {
+      position: absolute; width: 222px; height: 222px; border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.16), inset 0 12px 24px rgba(15, 23, 42, 0.11);
+      border: 9px solid #f472b6;
+      display: flex; align-items: center; padding: 18px 18px 18px 54px;
+      overflow: hidden; cursor: default; opacity: 0;
+      transform-style: preserve-3d;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+    }
+    .s8-ring:hover {
+      transform: translate3d(0, -8px, 36px) scale(1.06);
+      z-index: 15 !important;
+      box-shadow: 0 26px 50px -10px rgba(225, 29, 116, 0.22), inset 0 10px 20px rgba(15, 23, 42, 0.08);
+    }
+    .s8-num {
+      position: absolute; left: -2px; top: 52%; transform: translateY(-50%);
+      font-family: 'Playfair Display', Georgia, serif; font-size: 108px; font-weight: 800; line-height: 0.85;
+      pointer-events: none; user-select: none; opacity: 0.88;
+    }
+    .s8-content { position: relative; z-index: 2; text-align: left; }
+    .s8-opt-title {
+      font-family: var(--font-head); font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.3px; margin-bottom: 6px; line-height: 1.2;
+    }
+    .s8-bullets { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 9.8px; line-height: 1.32; color: #475569; }
+    .s8-bullets li { display: flex; align-items: flex-start; gap: 5px; }
+    .s8-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+
+    /* Positions matching the 5-circle reference: 1 center, 2 TL, 3 TR, 4 BR, 5 BL */
+    .s8-r1 { left: 279px; top: 126px; z-index: 5; border-color: #f9a8d4; }
+    .s8-r1 .s8-num { color: #f472b6; }
+    .s8-r1 .s8-opt-title { color: #be185d; }
+    .s8-r1 .s8-dot { background: #e11d74; }
+
+    .s8-r2 { left: 82px; top: 8px; z-index: 3; border-color: #93c5fd; }
+    .s8-r2 .s8-num { color: #60a5fa; }
+    .s8-r2 .s8-opt-title { color: #1d4ed8; }
+    .s8-r2 .s8-dot { background: #2563eb; }
+
+    .s8-r3 { right: 82px; top: 8px; z-index: 3; border-color: #d8b4fe; }
+    .s8-r3 .s8-num { color: #a78bfa; }
+    .s8-r3 .s8-opt-title { color: #6d28d9; }
+    .s8-r3 .s8-dot { background: #8b5cf6; }
+
+    .s8-r4 { right: 82px; bottom: 8px; z-index: 3; border-color: #7dd3fc; }
+    .s8-r4 .s8-num { color: #38bdf8; }
+    .s8-r4 .s8-opt-title { color: #0369a1; }
+    .s8-r4 .s8-dot { background: #0284c7; }
+
+    .s8-r5 { left: 82px; bottom: 8px; z-index: 3; border-color: #fda4af; }
+    .s8-r5 .s8-num { color: #fb7185; }
+    .s8-r5 .s8-opt-title { color: #be123c; }
+    .s8-r5 .s8-dot { background: #e11d48; }
+
+    @keyframes s8RingIn3D {
+      0% { opacity: 0; transform: translate3d(0, 32px, -110px) rotateY(-22deg) scale(0.72); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); }
+    }
+    #slide-8.active .s8-r1 { animation: s8RingIn3D 0.65s 0.10s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-8.active .s8-r2 { animation: s8RingIn3D 0.65s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-8.active .s8-r3 { animation: s8RingIn3D 0.65s 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-8.active .s8-r4 { animation: s8RingIn3D 0.65s 0.52s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-8.active .s8-r5 { animation: s8RingIn3D 0.65s 0.66s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
     /* 3D Keyframe Animations triggered on .slide.active */
     @keyframes chevIn3DLeft {
       0% { opacity: 0; transform: translate3d(50px, 0, -90px) rotateY(-38deg) scaleX(0.8); }
@@ -1501,21 +1573,80 @@
         </div>
       </section>
 
-      <!-- SLIDE 08: TARGET AUDIENCE -->
+      <!-- SLIDE 08: TARGET AUDIENCE (5 RECESSED 3D RINGS) -->
       <section class="slide" id="slide-8">
         <div class="slide-inner">
-          <div class="anim-3d d1">
-            <div class="eyebrow">08 • Target Audience</div>
-            <h2>Who We Serve</h2>
-            <p class="lead" style="margin-bottom: 18px;">Designed for diverse everyday users seeking clear, affordable skincare and nutrition guidance.</p>
+          <div class="anim-3d d1" style="text-align: center; margin-bottom: 4px;">
+            <div class="eyebrow" style="margin-bottom: 5px;">08 • Target Audience</div>
+            <h2 style="margin-bottom: 2px;">Who <span class="grad-text">We Serve</span></h2>
+            <p class="lead" style="margin: 0 auto 4px; font-size: 13px; max-width: 720px;">Designed for diverse everyday users seeking clear, affordable skincare and nutrition guidance.</p>
           </div>
-          <div class="grid-3 anim-3d d2">
-            <div class="glass-card"><h3>🌸 Female Skincare Users</h3><p class="muted"><strong>Bio:</strong> Ages 18–35 • Soft Blush Pink UI.<br><strong>Focus:</strong> Hydration, barrier repair, dark circles, sun protection &amp; clean routines.</p><span class="tag">Primary Segment</span></div>
-            <div class="glass-card"><h3>💎 Male Skincare Users</h3><p class="muted"><strong>Bio:</strong> Ages 18–35 • Modern Blue UI.<br><strong>Focus:</strong> Oil/T-zone control, pores, simple 3-step routines without clutter.</p><span class="tag blue">High-Growth Segment</span></div>
-            <div class="glass-card"><h3>🎓 University Students</h3><p class="muted"><strong>Bio:</strong> Ages 18–24 • Budget-conscious.<br><strong>Focus:</strong> PKR-aware ingredient guidance and quick daily nutrition tips.</p><span class="tag">Campus Early Adopters</span></div>
-            <div class="glass-card"><h3>💼 Working Professionals</h3><p class="muted"><strong>Bio:</strong> Ages 24–40 • Time-pressed.<br><strong>Focus:</strong> Fast morning/evening routines, fatigue &amp; screen-stress eye care.</p><span class="tag blue">Premium Potential</span></div>
-            <div class="glass-card"><h3>🥗 Wellness &amp; Nutrition Seekers</h3><p class="muted"><strong>Psychographic:</strong> Prefer natural inside-out healing.<br><strong>Focus:</strong> Daily NutriFlow protein, carb &amp; hydration habits.</p><span class="tag">Daily Retention</span></div>
-            <div class="glass-card"><h3>💡 Unbiased Care Seekers</h3><p class="muted"><strong>Psychographic:</strong> Tired of sponsored ads.<br><strong>Focus:</strong> Honest guidance with zero in-app product selling.</p><span class="tag blue">Trust-Driven</span></div>
+
+          <div class="s8-rings-stage">
+            <!-- 1 (Center): Female Skincare Users -->
+            <div class="s8-ring s8-r1">
+              <div class="s8-num">1</div>
+              <div class="s8-content">
+                <div class="s8-opt-title">Female Users</div>
+                <ul class="s8-bullets">
+                  <li><span class="s8-dot"></span><span>Ages 18–35 • Soft Blush Pink UI.</span></li>
+                  <li><span class="s8-dot"></span><span>Hydration, barrier repair &amp; dark circles.</span></li>
+                  <li><span class="s8-dot"></span><span>Primary Segment.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 2 (Top-Left): Male Skincare Users -->
+            <div class="s8-ring s8-r2">
+              <div class="s8-num">2</div>
+              <div class="s8-content">
+                <div class="s8-opt-title">Male Users</div>
+                <ul class="s8-bullets">
+                  <li><span class="s8-dot"></span><span>Ages 18–35 • Modern Blue UI.</span></li>
+                  <li><span class="s8-dot"></span><span>Oil/T-zone control &amp; 3-step care.</span></li>
+                  <li><span class="s8-dot"></span><span>High-Growth Segment.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 3 (Top-Right): University Students -->
+            <div class="s8-ring s8-r3">
+              <div class="s8-num">3</div>
+              <div class="s8-content">
+                <div class="s8-opt-title">Students</div>
+                <ul class="s8-bullets">
+                  <li><span class="s8-dot"></span><span>Ages 18–24 • Budget-conscious.</span></li>
+                  <li><span class="s8-dot"></span><span>PKR-aware active guidance &amp; diet tips.</span></li>
+                  <li><span class="s8-dot"></span><span>Campus Early Adopters.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 4 (Bottom-Right): Working Professionals -->
+            <div class="s8-ring s8-r4">
+              <div class="s8-num">4</div>
+              <div class="s8-content">
+                <div class="s8-opt-title">Professionals</div>
+                <ul class="s8-bullets">
+                  <li><span class="s8-dot"></span><span>Ages 24–40 • Time-pressed.</span></li>
+                  <li><span class="s8-dot"></span><span>Fast AM/PM routines &amp; eye care.</span></li>
+                  <li><span class="s8-dot"></span><span>Premium Potential.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 5 (Bottom-Left): Wellness & Unbiased Care Seekers -->
+            <div class="s8-ring s8-r5">
+              <div class="s8-num">5</div>
+              <div class="s8-content">
+                <div class="s8-opt-title">Wellness &amp; Trust</div>
+                <ul class="s8-bullets">
+                  <li><span class="s8-dot"></span><span>Inside-out NutriFlow hydration &amp; protein.</span></li>
+                  <li><span class="s8-dot"></span><span>Honest care with zero sponsored ads.</span></li>
+                  <li><span class="s8-dot"></span><span>Daily Retention &amp; Trust.</span></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
