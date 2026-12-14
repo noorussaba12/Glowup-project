@@ -731,6 +731,85 @@
     #slide-1.active .s1-hero-card { animation: cardEnter3D 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
     #slide-1.active .s1-left { animation: panelFlip3DL 0.85s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+    /* ============================================================
+       SLIDE 06: 5 STACKED 3D FOLDED RIBBON PILLS (REFERENCE DESIGN)
+       ============================================================ */
+    .s6-stack {
+      display: flex; flex-direction: column; gap: 12px;
+      max-width: 980px; margin: 8px auto 0;
+      perspective: 1400px; transform-style: preserve-3d;
+    }
+    .s6-row {
+      position: relative; display: flex; align-items: center;
+      padding-left: 88px; min-height: 82px;
+      transform-style: preserve-3d; opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .s6-row:hover { transform: translate3d(8px, -4px, 28px) rotateX(3deg) scale(1.015); z-index: 5; }
+    .s6-white-base {
+      position: absolute; left: 0; top: 8px; bottom: 0; right: 28px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.04) inset;
+      display: flex; align-items: center; padding-left: 26px;
+      z-index: 1;
+    }
+    .s6-icon-slot {
+      width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+      color: #334155;
+    }
+    .s6-ribbon {
+      position: relative; z-index: 2; width: 100%; min-height: 74px;
+      border-radius: 0 999px 999px 44px;
+      padding: 12px 30px 12px 26px;
+      display: flex; align-items: center; gap: 20px;
+      box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.14);
+      transform-style: preserve-3d;
+    }
+    /* Folded 3D top-left curl tab */
+    .s6-ribbon::before {
+      content: ''; position: absolute; left: -14px; top: 0; width: 22px; height: 14px;
+      border-radius: 12px 12px 0 0; z-index: -1;
+    }
+    .s6-num {
+      font-family: var(--font-head); font-size: 30px; font-weight: 800; line-height: 1;
+      letter-spacing: -1px; flex-shrink: 0; opacity: 0.92;
+    }
+    .s6-body { flex: 1; }
+    .s6-title {
+      font-family: var(--font-head); font-size: 14.5px; font-weight: 800;
+      display: flex; align-items: center; gap: 7px; margin-bottom: 3px;
+    }
+    .s6-arrow-chip {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; border-radius: 4px; font-size: 10px; font-weight: 800;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .s6-desc { font-size: 12px; line-height: 1.42; opacity: 0.9; }
+
+    /* GlowUp Light Pink / Light Blue / Lavender Ribbon Variants */
+    .s6-r1 .s6-ribbon { background: linear-gradient(90deg, #fbcfe8 0%, #fce7f3 60%, #f9a8d4 100%); color: #831843; }
+    .s6-r1 .s6-ribbon::before { background: #db2777; }
+    .s6-r2 .s6-ribbon { background: linear-gradient(90deg, #bfdbfe 0%, #dbeafe 60%, #93c5fd 100%); color: #1e3a8a; }
+    .s6-r2 .s6-ribbon::before { background: #2563eb; }
+    .s6-r3 .s6-ribbon { background: linear-gradient(90deg, #e9d5ff 0%, #f3e8ff 60%, #d8b4fe 100%); color: #4c1d95; }
+    .s6-r3 .s6-ribbon::before { background: #7c3aed; }
+    .s6-r4 .s6-ribbon { background: linear-gradient(90deg, #fecdd3 0%, #ffe4e6 60%, #fda4af 100%); color: #881337; }
+    .s6-r4 .s6-ribbon::before { background: #e11d48; }
+    .s6-r5 .s6-ribbon { background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 60%, #7dd3fc 100%); color: #0c4a6e; }
+    .s6-r5 .s6-ribbon::before { background: #0284c7; }
+
+    @keyframes s6RibbonIn3D {
+      0% { opacity: 0; transform: translate3d(-48px, 18px, -90px) rotateX(16deg) rotateY(-10deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+    }
+    #slide-6.active .s6-row { animation: s6RibbonIn3D 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #slide-6.active .s6-r1 { animation-delay: 0.12s; }
+    #slide-6.active .s6-r2 { animation-delay: 0.24s; }
+    #slide-6.active .s6-r3 { animation-delay: 0.36s; }
+    #slide-6.active .s6-r4 { animation-delay: 0.48s; }
+    #slide-6.active .s6-r5 { animation-delay: 0.60s; }
+
     /* 3D Keyframe Animations triggered on .slide.active */
     @keyframes chevIn3DLeft {
       0% { opacity: 0; transform: translate3d(50px, 0, -90px) rotateY(-38deg) scaleX(0.8); }
@@ -1202,19 +1281,70 @@
         </div>
       </section>
 
-      <!-- SLIDE 06: TIME CONTEXT — WHY NOW? -->
+      <!-- SLIDE 06: TIME CONTEXT — WHY NOW? (3D FOLDED RIBBON INFOGRAPHIC) -->
       <section class="slide" id="slide-6">
         <div class="slide-inner">
-          <div class="anim-3d d1">
-            <div class="eyebrow blue">06 • Time Context</div>
-            <h2>Why Now?</h2>
-            <p class="lead" style="margin-bottom: 18px;">Five converging shifts make GlowUp timely and essential today.</p>
+          <div class="anim-3d d1" style="margin-bottom: 6px;">
+            <div class="eyebrow blue" style="margin-bottom: 6px;">06 • Time Context</div>
+            <h2 style="margin-bottom: 2px;">Why <span class="grad-text">Now?</span></h2>
+            <p class="lead" style="font-size: 13.5px; margin-bottom: 10px;">Five converging shifts make GlowUp timely and essential today.</p>
           </div>
-          <div class="grid-2 anim-3d d2">
-            <div class="glass-card"><h3>🌿 Rising Skincare &amp; Wellness Focus</h3><p class="muted">Young adults, students, and professionals are actively investing in preventive skin barrier care rather than quick-fix cosmetics.</p></div>
-            <div class="glass-card"><h3>🤖 Multimodal AI Accessibility</h3><p class="muted">Modern Vision AI models can now inspect facial zones directly from smartphone cameras with real-time structured feedback.</p></div>
-            <div class="glass-card"><h3>🥗 Inside-Out Health Awareness</h3><p class="muted">Users increasingly recognize that hydration, sugar intake, protein, and micronutrients directly shape skin clarity.</p></div>
-            <div class="glass-card"><h3>📱 Demand for Personalized Digital Guidance</h3><p class="muted">People prefer tailored, unbiased mobile guidance over expensive clinic visits or sponsored influencer ads.</p></div>
+
+          <div class="s6-stack">
+            <div class="s6-row s6-r1">
+              <div class="s6-white-base"><div class="s6-icon-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e11d74" stroke-width="1.7"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.5 1 2.5h6c0-1 .4-1.9 1-2.5A6 6 0 0 0 12 3Z"/></svg></div></div>
+              <div class="s6-ribbon">
+                <div class="s6-num">01</div>
+                <div class="s6-body">
+                  <div class="s6-title"><span class="s6-arrow-chip">›</span> Rising Skincare &amp; Wellness Focus</div>
+                  <div class="s6-desc">Young adults, students, and professionals are actively investing in preventive skin barrier care rather than quick-fix cosmetics.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="s6-row s6-r2">
+              <div class="s6-white-base"><div class="s6-icon-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div></div>
+              <div class="s6-ribbon">
+                <div class="s6-num">02</div>
+                <div class="s6-body">
+                  <div class="s6-title"><span class="s6-arrow-chip">›</span> Multimodal AI Accessibility</div>
+                  <div class="s6-desc">Modern Vision AI models can now inspect facial zones directly from smartphone cameras with real-time structured feedback.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="s6-row s6-r3">
+              <div class="s6-white-base"><div class="s6-icon-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.7"><path d="M12 20c4-4 7-7.5 7-11.5A4.5 4.5 0 0 0 12 5a4.5 4.5 0 0 0-7 3.5C5 12.5 8 16 12 20Z"/></svg></div></div>
+              <div class="s6-ribbon">
+                <div class="s6-num">03</div>
+                <div class="s6-body">
+                  <div class="s6-title"><span class="s6-arrow-chip">›</span> Inside-Out Health Awareness</div>
+                  <div class="s6-desc">Users increasingly recognize that hydration, sugar intake, protein, and micronutrients directly shape skin clarity.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="s6-row s6-r4">
+              <div class="s6-white-base"><div class="s6-icon-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="#e11d48"/></svg></div></div>
+              <div class="s6-ribbon">
+                <div class="s6-num">04</div>
+                <div class="s6-body">
+                  <div class="s6-title"><span class="s6-arrow-chip">›</span> Demand for Personalized Digital Guidance</div>
+                  <div class="s6-desc">People prefer tailored, unbiased mobile guidance over expensive clinic visits or sponsored influencer ads.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="s6-row s6-r5">
+              <div class="s6-white-base"><div class="s6-icon-slot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.7"><path d="M4 19h16M6 16v-4M11 16V9M16 16V6M5 10l5-3 4 2 5-4"/></svg></div></div>
+              <div class="s6-ribbon">
+                <div class="s6-num">05</div>
+                <div class="s6-body">
+                  <div class="s6-title"><span class="s6-arrow-chip">›</span> Inclusive Care for Both Women &amp; Men</div>
+                  <div class="s6-desc">Both female and male users in Pakistan want simple, budget-friendly, ingredient-first routines built for their skin.</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
